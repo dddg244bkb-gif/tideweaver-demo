@@ -1,0 +1,13 @@
+{
+  "name": "leaddesk-triage-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Original synthetic missed inbound lead triage demo for n8n Community Edition",
+  "scripts": {
+    "test": "node test/run-demo.mjs",
+    "test:logic-only": "node test/logic-only.mjs"
+  },
+  "dependencies": {
+    "n8n": "2.50.21"
+  }
+}
