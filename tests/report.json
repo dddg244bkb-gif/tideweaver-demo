@@ -1,0 +1,1925 @@
+{
+  "startedAt": "2026-12-29T13:37:40.786Z",
+  "checks": [
+    {
+      "name": "desktop loads with three themes available and no JS exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "initial state is abyss / comfortable / 雾屿航志",
+      "pass": true,
+      "detail": {
+        "theme": "abyss",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(4, 20, 25)",
+        "goldBg": "rgb(242, 190, 121)",
+        "goldColor": "rgb(16, 32, 20)",
+        "accentInline": "",
+        "accentComputed": "#f2be79",
+        "accentLabel": "跟随主题",
+        "undone": []
+      }
+    },
+    {
+      "name": "initial history is 1 / 1 with undo and redo disabled",
+      "pass": true,
+      "detail": {
+        "count": "1 / 1",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": true,
+        "redoDisabled": true
+      }
+    },
+    {
+      "name": "desktop has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "innerW": 1440,
+        "innerH": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "bodyScrollW": 1440,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "topbar": {
+          "x": 24,
+          "y": 16,
+          "w": 1392,
+          "h": 62,
+          "right": 1416,
+          "bottom": 78
+        },
+        "hero": {
+          "x": 244,
+          "y": 92,
+          "w": 814,
+          "h": 633.2,
+          "right": 1058,
+          "bottom": 725.2
+        },
+        "site": {
+          "x": 244,
+          "y": 739.2,
+          "w": 814,
+          "h": 118,
+          "right": 1058,
+          "bottom": 857.2
+        },
+        "deck": {
+          "x": 1074,
+          "y": 92,
+          "w": 342,
+          "h": 765.2,
+          "right": 1416,
+          "bottom": 857.2
+        },
+        "footer": {
+          "x": 24,
+          "y": 871.2,
+          "w": 1392,
+          "h": 16.8,
+          "right": 1416,
+          "bottom": 888
+        }
+      }
+    },
+    {
+      "name": "desktop hero, site panel and deck are laid out inside viewport width",
+      "pass": true,
+      "detail": {
+        "innerW": 1440,
+        "innerH": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "bodyScrollW": 1440,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "topbar": {
+          "x": 24,
+          "y": 16,
+          "w": 1392,
+          "h": 62,
+          "right": 1416,
+          "bottom": 78
+        },
+        "hero": {
+          "x": 244,
+          "y": 92,
+          "w": 814,
+          "h": 633.2,
+          "right": 1058,
+          "bottom": 725.2
+        },
+        "site": {
+          "x": 244,
+          "y": 739.2,
+          "w": 814,
+          "h": 118,
+          "right": 1058,
+          "bottom": 857.2
+        },
+        "deck": {
+          "x": 1074,
+          "y": 92,
+          "w": 342,
+          "h": 765.2,
+          "right": 1416,
+          "bottom": 857.2
+        },
+        "footer": {
+          "x": 24,
+          "y": 871.2,
+          "w": 1392,
+          "h": 16.8,
+          "right": 1416,
+          "bottom": 888
+        }
+      }
+    },
+    {
+      "name": "initial choice panel offers two authored actions for 余烬岬",
+      "pass": true,
+      "detail": [
+        "拾起半截灯芯",
+        "把潮银压在铜铃下"
+      ]
+    },
+    {
+      "name": "real click opens local workbench and moves focus to title field",
+      "pass": true,
+      "detail": {
+        "openHit": {
+          "x": 1345,
+          "y": 47,
+          "w": 112,
+          "h": 36,
+          "hit": true,
+          "hitTag": "SPAN#"
+        },
+        "openState": {
+          "open": true,
+          "aria": "false",
+          "inert": true,
+          "active": "titleInput"
+        }
+      }
+    },
+    {
+      "name": "real click switches to folio parchment tokens",
+      "pass": true,
+      "detail": {
+        "theme": "folio",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(232, 220, 195)",
+        "goldBg": "rgb(184, 73, 47)",
+        "goldColor": "rgb(255, 244, 221)",
+        "accentInline": "",
+        "accentComputed": "#b8492f",
+        "accentLabel": "跟随主题",
+        "undone": []
+      }
+    },
+    {
+      "name": "theme change records one history entry",
+      "pass": true,
+      "detail": {
+        "count": "2 / 2",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": ""
+          },
+          {
+            "label": "02主题 → 烬纸古籍",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": false,
+        "redoDisabled": true
+      }
+    },
+    {
+      "name": "theme buttons expose correct aria-pressed state",
+      "pass": true,
+      "detail": [
+        [
+          "abyss",
+          "false"
+        ],
+        [
+          "folio",
+          "true"
+        ],
+        [
+          "neon",
+          "false"
+        ]
+      ]
+    },
+    {
+      "name": "real keyboard input updates both titles live before blur",
+      "pass": true,
+      "detail": {
+        "top": "雾港来信",
+        "hero": "雾港来信",
+        "doc": "雾港来信 · 可玩界面原型",
+        "input": "雾港来信",
+        "count": "2 / 2"
+      }
+    },
+    {
+      "name": "blur commits one title edit to local history",
+      "pass": true,
+      "detail": {
+        "count": "3 / 3",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": ""
+          },
+          {
+            "label": "02主题 → 烬纸古籍",
+            "cls": ""
+          },
+          {
+            "label": "03题名 → 雾港来信",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": false,
+        "redoDisabled": true
+      }
+    },
+    {
+      "name": "title input enforces a 12-character limit",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "name": "coral accent is applied to real UI token and recorded",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "comfortable",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(255, 127, 115)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "#ff7f73",
+          "accentComputed": "#ff7f73",
+          "accentLabel": "珊瑚焰",
+          "undone": []
+        },
+        "h": {
+          "count": "4 / 4",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": "is-current"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": true
+        }
+      }
+    },
+    {
+      "name": "chosen custom accent keeps primary button contrast >= 4.5:1",
+      "pass": true,
+      "detail": 6.89
+    },
+    {
+      "name": "accent choices expose exclusive pressed state",
+      "pass": true,
+      "detail": [
+        [
+          "琥珀金",
+          "false"
+        ],
+        [
+          "珊瑚焰",
+          "true"
+        ],
+        [
+          "青瓷霜",
+          "false"
+        ],
+        [
+          "紫晶雾",
+          "false"
+        ]
+      ]
+    },
+    {
+      "name": "density switch changes real spacing and records history",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "compact",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(255, 127, 115)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "#ff7f73",
+          "accentComputed": "#ff7f73",
+          "accentLabel": "珊瑚焰",
+          "undone": []
+        },
+        "h": {
+          "count": "5 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": ""
+            },
+            {
+              "label": "05界面密度 → 紧凑",
+              "cls": "is-current"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": true
+        },
+        "compactLook": {
+          "heroH": 676.59375,
+          "heroPadTop": 30,
+          "deckPadTop": 15,
+          "deckPadLeft": 18,
+          "siteH": 96.609375,
+          "topbarH": 56
+        },
+        "baseLook": {
+          "heroH": 633.203125,
+          "heroPadTop": 54,
+          "deckPadTop": 19,
+          "deckPadLeft": 20,
+          "siteH": 118,
+          "topbarH": 62
+        }
+      }
+    },
+    {
+      "name": "density controls expose exclusive pressed state",
+      "pass": true,
+      "detail": [
+        [
+          "comfortable",
+          "false"
+        ],
+        [
+          "compact",
+          "true"
+        ]
+      ]
+    },
+    {
+      "name": "history shows all five states with the fifth current",
+      "pass": true,
+      "detail": [
+        "01初始状态 · 深潮铜金",
+        "02主题 → 烬纸古籍",
+        "03题名 → 雾港来信",
+        "04强调色 → 珊瑚焰",
+        "05界面密度 → 紧凑"
+      ]
+    },
+    {
+      "name": "undo once restores comfortable spacing while preserving accent and title",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "comfortable",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(255, 127, 115)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "#ff7f73",
+          "accentComputed": "#ff7f73",
+          "accentLabel": "珊瑚焰",
+          "undone": [
+            "05界面密度 → 紧凑"
+          ]
+        },
+        "h": {
+          "count": "4 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": "is-current"
+            },
+            {
+              "label": "05界面密度 → 紧凑",
+              "cls": "is-undone"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": false
+        }
+      }
+    },
+    {
+      "name": "undo twice restores custom accent to theme default while preserving title",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "comfortable",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(184, 73, 47)",
+          "goldColor": "rgb(255, 244, 221)",
+          "accentInline": "",
+          "accentComputed": "#b8492f",
+          "accentLabel": "跟随主题",
+          "undone": [
+            "04强调色 → 珊瑚焰",
+            "05界面密度 → 紧凑"
+          ]
+        },
+        "h": {
+          "count": "3 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": "is-current"
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": "is-undone"
+            },
+            {
+              "label": "05界面密度 → 紧凑",
+              "cls": "is-undone"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": false
+        }
+      }
+    },
+    {
+      "name": "undo resets accent button selection to follow-theme",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "redo once restores custom coral accent without restoring later density",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "comfortable",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(255, 127, 115)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "#ff7f73",
+          "accentComputed": "#ff7f73",
+          "accentLabel": "珊瑚焰",
+          "undone": [
+            "05界面密度 → 紧凑"
+          ]
+        },
+        "h": {
+          "count": "4 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": "is-current"
+            },
+            {
+              "label": "05界面密度 → 紧凑",
+              "cls": "is-undone"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": false
+        }
+      }
+    },
+    {
+      "name": "redo twice restores compact density and latest state",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "compact",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(255, 127, 115)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "#ff7f73",
+          "accentComputed": "#ff7f73",
+          "accentLabel": "珊瑚焰",
+          "undone": []
+        },
+        "h": {
+          "count": "5 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": ""
+            },
+            {
+              "label": "05界面密度 → 紧凑",
+              "cls": "is-current"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": true
+        }
+      }
+    },
+    {
+      "name": "new edit after undo replaces the discarded redo branch with one new entry",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "folio",
+          "density": "comfortable",
+          "title": "雾港来信",
+          "heroTitle": "雾港来信",
+          "docTitle": "雾港来信 · 可玩界面原型",
+          "bodyBg": "rgb(232, 220, 195)",
+          "goldBg": "rgb(184, 73, 47)",
+          "goldColor": "rgb(255, 244, 221)",
+          "accentInline": "",
+          "accentComputed": "#b8492f",
+          "accentLabel": "跟随主题",
+          "undone": []
+        },
+        "h": {
+          "count": "5 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": ""
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": ""
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": ""
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": ""
+            },
+            {
+              "label": "05强调色 → 跟随主题",
+              "cls": "is-current"
+            }
+          ],
+          "undoDisabled": false,
+          "redoDisabled": true
+        }
+      }
+    },
+    {
+      "name": "undo boundary returns to original appearance and disables undo",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "abyss",
+          "density": "comfortable",
+          "title": "雾屿航志",
+          "heroTitle": "雾屿航志",
+          "docTitle": "雾屿航志 · 可玩界面原型",
+          "bodyBg": "rgb(4, 20, 25)",
+          "goldBg": "rgb(242, 190, 121)",
+          "goldColor": "rgb(16, 32, 20)",
+          "accentInline": "",
+          "accentComputed": "#f2be79",
+          "accentLabel": "跟随主题",
+          "undone": [
+            "02主题 → 烬纸古籍",
+            "03题名 → 雾港来信",
+            "04强调色 → 珊瑚焰",
+            "05强调色 → 跟随主题"
+          ]
+        },
+        "h": {
+          "count": "1 / 5",
+          "labels": [
+            {
+              "label": "01初始状态 · 深潮铜金",
+              "cls": "is-current"
+            },
+            {
+              "label": "02主题 → 烬纸古籍",
+              "cls": "is-undone"
+            },
+            {
+              "label": "03题名 → 雾港来信",
+              "cls": "is-undone"
+            },
+            {
+              "label": "04强调色 → 珊瑚焰",
+              "cls": "is-undone"
+            },
+            {
+              "label": "05强调色 → 跟随主题",
+              "cls": "is-undone"
+            }
+          ],
+          "undoDisabled": true,
+          "redoDisabled": false
+        },
+        "guard": 4
+      }
+    },
+    {
+      "name": "title input follows undo back to original value",
+      "pass": true,
+      "detail": "雾屿航志"
+    },
+    {
+      "name": "workbench closes cleanly and releases app inert state",
+      "pass": true,
+      "detail": {
+        "open": false,
+        "aria": "true",
+        "inert": false,
+        "active": "openAtelier"
+      }
+    },
+    {
+      "name": "focus returns to the opener after closing workbench",
+      "pass": true,
+      "detail": {
+        "open": false,
+        "aria": "true",
+        "inert": false,
+        "active": "openAtelier"
+      }
+    },
+    {
+      "name": "folio desktop preview renders cleanly without horizontal overflow",
+      "pass": true,
+      "detail": {
+        "innerW": 1440,
+        "innerH": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "bodyScrollW": 1440,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "topbar": {
+          "x": 24,
+          "y": 16,
+          "w": 1392,
+          "h": 62,
+          "right": 1416,
+          "bottom": 78
+        },
+        "hero": {
+          "x": 244,
+          "y": 92,
+          "w": 814,
+          "h": 633.2,
+          "right": 1058,
+          "bottom": 725.2
+        },
+        "site": {
+          "x": 244,
+          "y": 739.2,
+          "w": 814,
+          "h": 118,
+          "right": 1058,
+          "bottom": 857.2
+        },
+        "deck": {
+          "x": 1074,
+          "y": 92,
+          "w": 342,
+          "h": 765.2,
+          "right": 1416,
+          "bottom": 857.2
+        },
+        "footer": {
+          "x": 24,
+          "y": 871.2,
+          "w": 1392,
+          "h": 16.8,
+          "right": 1416,
+          "bottom": 888
+        }
+      }
+    },
+    {
+      "name": "neon desktop uses midnight ink palette and fits viewport",
+      "pass": true,
+      "detail": {
+        "v": {
+          "theme": "neon",
+          "density": "comfortable",
+          "title": "雾屿航志",
+          "heroTitle": "雾屿航志",
+          "docTitle": "雾屿航志 · 可玩界面原型",
+          "bodyBg": "rgb(8, 8, 26)",
+          "goldBg": "rgb(255, 108, 199)",
+          "goldColor": "rgb(27, 12, 36)",
+          "accentInline": "",
+          "accentComputed": "#ff6cc7",
+          "accentLabel": "跟随主题",
+          "undone": []
+        },
+        "clean": {
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 900,
+          "bodyScrollW": 1440,
+          "app": {
+            "x": 0,
+            "y": 0,
+            "w": 1440,
+            "h": 900,
+            "right": 1440,
+            "bottom": 900
+          },
+          "topbar": {
+            "x": 24,
+            "y": 16,
+            "w": 1392,
+            "h": 62,
+            "right": 1416,
+            "bottom": 78
+          },
+          "hero": {
+            "x": 244,
+            "y": 92,
+            "w": 814,
+            "h": 633.2,
+            "right": 1058,
+            "bottom": 725.2
+          },
+          "site": {
+            "x": 244,
+            "y": 739.2,
+            "w": 814,
+            "h": 118,
+            "right": 1058,
+            "bottom": 857.2
+          },
+          "deck": {
+            "x": 1074,
+            "y": 92,
+            "w": 342,
+            "h": 765.2,
+            "right": 1416,
+            "bottom": 857.2
+          },
+          "footer": {
+            "x": 24,
+            "y": 871.2,
+            "w": 1392,
+            "h": 16.8,
+            "right": 1416,
+            "bottom": 888
+          }
+        }
+      }
+    },
+    {
+      "name": "first real action applies resource cost/reward and writes journal",
+      "pass": true,
+      "detail": {
+        "wick": 3,
+        "silver": 11,
+        "clues": 1,
+        "obj": "1 / 3",
+        "progress": "33.3333%",
+        "done": "已落笔 · 把潮银压在铜铃下",
+        "next": "启航 · 回音井",
+        "journal": [
+          "✦余烬岬 · 问铃"
+        ],
+        "lit": 1
+      }
+    },
+    {
+      "name": "hero CTA selects next unvisited island 回音井 and refreshes choices",
+      "pass": true,
+      "detail": {
+        "name": "回音井",
+        "active": "well",
+        "choices": [
+          "俯身听完这回声",
+          "掷两枚潮银入井"
+        ]
+      }
+    },
+    {
+      "name": "second real action changes resources and prepends newest journal entry",
+      "pass": true,
+      "detail": {
+        "wick": 4,
+        "silver": 9,
+        "clues": 1,
+        "obj": "2 / 3",
+        "next": "启航 · 无灯湾",
+        "journal": [
+          "◎回音井 · 许愿",
+          "✦余烬岬 · 问铃"
+        ],
+        "lit": 2
+      }
+    },
+    {
+      "name": "hero CTA reaches final island 无灯湾 with its own choices",
+      "pass": true,
+      "detail": {
+        "name": "无灯湾",
+        "active": "bay",
+        "choices": [
+          "以余烬照亮礁石",
+          "借着月色拾星贝"
+        ]
+      }
+    },
+    {
+      "name": "third action opens authored ending with resources matching played choices",
+      "pass": true,
+      "detail": {
+        "hidden": false,
+        "wick": "3",
+        "silver": "12",
+        "clues": "2",
+        "summary": "三座灯屿都留下了你的笔迹。有人选择点亮，有人选择倾听；海图没有标准答案，只有属于你的这一夜。",
+        "obj": "3 / 3",
+        "progress": "100%",
+        "next": "航志已写完 · 重温这一夜",
+        "active": "replayVoyage",
+        "inert": true,
+        "journal": 3
+      }
+    },
+    {
+      "name": "closing ending leaves completed voyage intact and exposes replay entry",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "next": "航志已写完 · 重温这一夜",
+        "active": "nextIsle",
+        "inert": false
+      }
+    },
+    {
+      "name": "completed CTA reopens ending",
+      "pass": true
+    },
+    {
+      "name": "replay resets voyage, resources, journal and restores first choice",
+      "pass": true,
+      "detail": {
+        "hidden": true,
+        "wick": 3,
+        "silver": 12,
+        "clues": 0,
+        "obj": "0 / 3",
+        "choices": 2,
+        "empty": "序潮声已起",
+        "theme": "abyss",
+        "active": "choice"
+      }
+    },
+    {
+      "name": "second run is truly playable with fresh choices",
+      "pass": true,
+      "detail": {
+        "wick": 4,
+        "obj": "1 / 3"
+      }
+    },
+    {
+      "name": "reset voyage restores starting resources and choices and informs user",
+      "pass": true,
+      "detail": {
+        "wick": 3,
+        "silver": 12,
+        "clues": 0,
+        "obj": "0 / 3",
+        "choices": 2,
+        "toast": "航程已重航，外观调校保持不变。"
+      }
+    },
+    {
+      "name": "mobile 390x844 has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "scrollH": 1522,
+        "bodyScrollW": 390,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1522.5,
+          "right": 390,
+          "bottom": 1522.5
+        },
+        "topbar": {
+          "x": 12,
+          "y": 10,
+          "w": 366,
+          "h": 97.8,
+          "right": 378,
+          "bottom": 107.8
+        },
+        "hero": {
+          "x": 12,
+          "y": 117.8,
+          "w": 366,
+          "h": 670.3,
+          "right": 378,
+          "bottom": 788
+        },
+        "site": {
+          "x": 12,
+          "y": 798,
+          "w": 366,
+          "h": 119.7,
+          "right": 378,
+          "bottom": 917.8
+        },
+        "deck": {
+          "x": 12,
+          "y": 927.8,
+          "w": 366,
+          "h": 550.7,
+          "right": 378,
+          "bottom": 1478.5
+        },
+        "footer": {
+          "x": 12,
+          "y": 1488.5,
+          "w": 366,
+          "h": 24,
+          "right": 378,
+          "bottom": 1512.5
+        }
+      }
+    },
+    {
+      "name": "mobile topbar, hero, site panel and deck fit inside 390px",
+      "pass": true,
+      "detail": {
+        "innerW": 390,
+        "innerH": 844,
+        "scrollW": 390,
+        "scrollH": 1522,
+        "bodyScrollW": 390,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 1522.5,
+          "right": 390,
+          "bottom": 1522.5
+        },
+        "topbar": {
+          "x": 12,
+          "y": 10,
+          "w": 366,
+          "h": 97.8,
+          "right": 378,
+          "bottom": 107.8
+        },
+        "hero": {
+          "x": 12,
+          "y": 117.8,
+          "w": 366,
+          "h": 670.3,
+          "right": 378,
+          "bottom": 788
+        },
+        "site": {
+          "x": 12,
+          "y": 798,
+          "w": 366,
+          "h": 119.7,
+          "right": 378,
+          "bottom": 917.8
+        },
+        "deck": {
+          "x": 12,
+          "y": 927.8,
+          "w": 366,
+          "h": 550.7,
+          "right": 378,
+          "bottom": 1478.5
+        },
+        "footer": {
+          "x": 12,
+          "y": 1488.5,
+          "w": 366,
+          "h": 24,
+          "right": 378,
+          "bottom": 1512.5
+        }
+      }
+    },
+    {
+      "name": "mobile collapses desktop rail and stacks map above selected beacon",
+      "pass": true,
+      "detail": {
+        "rail": "none",
+        "topbar": {
+          "w": 366,
+          "h": 97.8,
+          "x": 12,
+          "y": 10,
+          "right": 378
+        },
+        "hero": {
+          "w": 366,
+          "h": 670.3,
+          "x": 12,
+          "y": 117.8,
+          "right": 378
+        },
+        "map": {
+          "w": 332,
+          "h": 332,
+          "x": 29,
+          "y": 440,
+          "right": 361
+        },
+        "site": {
+          "w": 366,
+          "h": 119.7,
+          "x": 12,
+          "y": 798,
+          "right": 378
+        },
+        "deck": {
+          "w": 366,
+          "h": 550.7,
+          "x": 12,
+          "y": 927.8,
+          "right": 378
+        },
+        "footer": {
+          "w": 366,
+          "h": 24,
+          "x": 12,
+          "y": 1488.5,
+          "right": 378
+        },
+        "scrollW": 390,
+        "scrollH": 1522
+      }
+    },
+    {
+      "name": "mobile workbench opens inside viewport with title focused",
+      "pass": true,
+      "detail": {
+        "mobileOpenHit": {
+          "x": 257.34375,
+          "y": 39.5,
+          "w": 99,
+          "h": 32.5,
+          "hit": true,
+          "hitTag": "SPAN#"
+        },
+        "mobileOpen": {
+          "open": true,
+          "aria": "false",
+          "x": 9.3,
+          "right": 381.3,
+          "w": 372,
+          "h": 764,
+          "scrollW": 390,
+          "active": "titleInput"
+        }
+      }
+    },
+    {
+      "name": "theme switches in real mobile click path",
+      "pass": true,
+      "detail": {
+        "theme": "neon",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(8, 8, 26)",
+        "goldBg": "rgb(255, 108, 199)",
+        "goldColor": "rgb(27, 12, 36)",
+        "accentInline": "",
+        "accentComputed": "#ff6cc7",
+        "accentLabel": "跟随主题",
+        "undone": []
+      }
+    },
+    {
+      "name": "mobile workbench closes without overflow and theme remains applied",
+      "pass": true,
+      "detail": {
+        "hidden": "true",
+        "inert": false,
+        "theme": "neon",
+        "scrollW": 390
+      }
+    },
+    {
+      "name": "360x780 small-phone smoke has no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "innerW": 360,
+        "innerH": 780,
+        "scrollW": 360,
+        "scrollH": 1501,
+        "bodyScrollW": 360,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 1501.4,
+          "right": 360,
+          "bottom": 1501.4
+        },
+        "topbar": {
+          "x": 12,
+          "y": 10,
+          "w": 336,
+          "h": 97.8,
+          "right": 348,
+          "bottom": 107.8
+        },
+        "hero": {
+          "x": 12,
+          "y": 117.8,
+          "w": 336,
+          "h": 638.7,
+          "right": 348,
+          "bottom": 756.4
+        },
+        "site": {
+          "x": 12,
+          "y": 766.4,
+          "w": 336,
+          "h": 119.7,
+          "right": 348,
+          "bottom": 886.2
+        },
+        "deck": {
+          "x": 12,
+          "y": 896.2,
+          "w": 336,
+          "h": 545.3,
+          "right": 348,
+          "bottom": 1441.4
+        },
+        "footer": {
+          "x": 12,
+          "y": 1451.4,
+          "w": 336,
+          "h": 40,
+          "right": 348,
+          "bottom": 1491.4
+        }
+      }
+    },
+    {
+      "name": "still no uncaught JS errors or console errors after full QA",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    {
+      "name": "01_深潮铜金_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 561707,
+      "full": false
+    },
+    {
+      "name": "07_工作台_实时调校_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 721955,
+      "full": false
+    },
+    {
+      "name": "01_深潮铜金_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 561654,
+      "full": false
+    },
+    {
+      "name": "02_烬纸古籍_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 688983,
+      "full": false
+    },
+    {
+      "name": "03_夜航电台_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 549414,
+      "full": false
+    },
+    {
+      "name": "06_通关结算_1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 185888,
+      "full": false
+    },
+    {
+      "name": "04_手机_深潮铜金_390x844.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 170708,
+      "full": false
+    },
+    {
+      "name": "04b_手机全页_深潮铜金_390x844.png",
+      "width": 390,
+      "height": 1522,
+      "bytes": 223066,
+      "full": true
+    },
+    {
+      "name": "05_手机_工作台_390x844.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 75331,
+      "full": false
+    }
+  ],
+  "metrics": {
+    "initial": {
+      "initial": {
+        "theme": "abyss",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(4, 20, 25)",
+        "goldBg": "rgb(242, 190, 121)",
+        "goldColor": "rgb(16, 32, 20)",
+        "accentInline": "",
+        "accentComputed": "#f2be79",
+        "accentLabel": "跟随主题",
+        "undone": []
+      },
+      "initialHistory": {
+        "count": "1 / 1",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": true,
+        "redoDisabled": true
+      },
+      "initialLayout": {
+        "innerW": 1440,
+        "innerH": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "bodyScrollW": 1440,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "topbar": {
+          "x": 24,
+          "y": 16,
+          "w": 1392,
+          "h": 62,
+          "right": 1416,
+          "bottom": 78
+        },
+        "hero": {
+          "x": 244,
+          "y": 92,
+          "w": 814,
+          "h": 633.2,
+          "right": 1058,
+          "bottom": 725.2
+        },
+        "site": {
+          "x": 244,
+          "y": 739.2,
+          "w": 814,
+          "h": 118,
+          "right": 1058,
+          "bottom": 857.2
+        },
+        "deck": {
+          "x": 1074,
+          "y": 92,
+          "w": 342,
+          "h": 765.2,
+          "right": 1416,
+          "bottom": 857.2
+        },
+        "footer": {
+          "x": 24,
+          "y": 871.2,
+          "w": 1392,
+          "h": 16.8,
+          "right": 1416,
+          "bottom": 888
+        }
+      }
+    },
+    "baseLook": {
+      "heroH": 633.203125,
+      "heroPadTop": 54,
+      "deckPadTop": 19,
+      "deckPadLeft": 20,
+      "siteH": 118,
+      "topbarH": 62
+    },
+    "folio": {
+      "v": {
+        "theme": "folio",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(232, 220, 195)",
+        "goldBg": "rgb(184, 73, 47)",
+        "goldColor": "rgb(255, 244, 221)",
+        "accentInline": "",
+        "accentComputed": "#b8492f",
+        "accentLabel": "跟随主题",
+        "undone": []
+      },
+      "h": {
+        "count": "2 / 2",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": ""
+          },
+          {
+            "label": "02主题 → 烬纸古籍",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": false,
+        "redoDisabled": true
+      }
+    },
+    "accent": {
+      "v": {
+        "theme": "folio",
+        "density": "comfortable",
+        "title": "雾港来信",
+        "heroTitle": "雾港来信",
+        "docTitle": "雾港来信 · 可玩界面原型",
+        "bodyBg": "rgb(232, 220, 195)",
+        "goldBg": "rgb(255, 127, 115)",
+        "goldColor": "rgb(16, 32, 20)",
+        "accentInline": "#ff7f73",
+        "accentComputed": "#ff7f73",
+        "accentLabel": "珊瑚焰",
+        "undone": []
+      },
+      "h": {
+        "count": "4 / 4",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": ""
+          },
+          {
+            "label": "02主题 → 烬纸古籍",
+            "cls": ""
+          },
+          {
+            "label": "03题名 → 雾港来信",
+            "cls": ""
+          },
+          {
+            "label": "04强调色 → 珊瑚焰",
+            "cls": "is-current"
+          }
+        ],
+        "undoDisabled": false,
+        "redoDisabled": true
+      },
+      "buttonContrast": 6.89
+    },
+    "compactLook": {
+      "heroH": 676.59375,
+      "heroPadTop": 30,
+      "deckPadTop": 15,
+      "deckPadLeft": 18,
+      "siteH": 96.609375,
+      "topbarH": 56
+    },
+    "undoTwice": {
+      "v": {
+        "theme": "folio",
+        "density": "comfortable",
+        "title": "雾港来信",
+        "heroTitle": "雾港来信",
+        "docTitle": "雾港来信 · 可玩界面原型",
+        "bodyBg": "rgb(232, 220, 195)",
+        "goldBg": "rgb(184, 73, 47)",
+        "goldColor": "rgb(255, 244, 221)",
+        "accentInline": "",
+        "accentComputed": "#b8492f",
+        "accentLabel": "跟随主题",
+        "undone": [
+          "04强调色 → 珊瑚焰",
+          "05界面密度 → 紧凑"
+        ]
+      },
+      "h": {
+        "count": "3 / 5",
+        "labels": [
+          {
+            "label": "01初始状态 · 深潮铜金",
+            "cls": ""
+          },
+          {
+            "label": "02主题 → 烬纸古籍",
+            "cls": ""
+          },
+          {
+            "label": "03题名 → 雾港来信",
+            "cls": "is-current"
+          },
+          {
+            "label": "04强调色 → 珊瑚焰",
+            "cls": "is-undone"
+          },
+          {
+            "label": "05界面密度 → 紧凑",
+            "cls": "is-undone"
+          }
+        ],
+        "undoDisabled": false,
+        "redoDisabled": false
+      }
+    },
+    "cleanFolio": {
+      "innerW": 1440,
+      "innerH": 900,
+      "scrollW": 1440,
+      "scrollH": 900,
+      "bodyScrollW": 1440,
+      "app": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "right": 1440,
+        "bottom": 900
+      },
+      "topbar": {
+        "x": 24,
+        "y": 16,
+        "w": 1392,
+        "h": 62,
+        "right": 1416,
+        "bottom": 78
+      },
+      "hero": {
+        "x": 244,
+        "y": 92,
+        "w": 814,
+        "h": 633.2,
+        "right": 1058,
+        "bottom": 725.2
+      },
+      "site": {
+        "x": 244,
+        "y": 739.2,
+        "w": 814,
+        "h": 118,
+        "right": 1058,
+        "bottom": 857.2
+      },
+      "deck": {
+        "x": 1074,
+        "y": 92,
+        "w": 342,
+        "h": 765.2,
+        "right": 1416,
+        "bottom": 857.2
+      },
+      "footer": {
+        "x": 24,
+        "y": 871.2,
+        "w": 1392,
+        "h": 16.8,
+        "right": 1416,
+        "bottom": 888
+      }
+    },
+    "cleanNeon": {
+      "v": {
+        "theme": "neon",
+        "density": "comfortable",
+        "title": "雾屿航志",
+        "heroTitle": "雾屿航志",
+        "docTitle": "雾屿航志 · 可玩界面原型",
+        "bodyBg": "rgb(8, 8, 26)",
+        "goldBg": "rgb(255, 108, 199)",
+        "goldColor": "rgb(27, 12, 36)",
+        "accentInline": "",
+        "accentComputed": "#ff6cc7",
+        "accentLabel": "跟随主题",
+        "undone": []
+      },
+      "clean": {
+        "innerW": 1440,
+        "innerH": 900,
+        "scrollW": 1440,
+        "scrollH": 900,
+        "bodyScrollW": 1440,
+        "app": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 900,
+          "right": 1440,
+          "bottom": 900
+        },
+        "topbar": {
+          "x": 24,
+          "y": 16,
+          "w": 1392,
+          "h": 62,
+          "right": 1416,
+          "bottom": 78
+        },
+        "hero": {
+          "x": 244,
+          "y": 92,
+          "w": 814,
+          "h": 633.2,
+          "right": 1058,
+          "bottom": 725.2
+        },
+        "site": {
+          "x": 244,
+          "y": 739.2,
+          "w": 814,
+          "h": 118,
+          "right": 1058,
+          "bottom": 857.2
+        },
+        "deck": {
+          "x": 1074,
+          "y": 92,
+          "w": 342,
+          "h": 765.2,
+          "right": 1416,
+          "bottom": 857.2
+        },
+        "footer": {
+          "x": 24,
+          "y": 871.2,
+          "w": 1392,
+          "h": 16.8,
+          "right": 1416,
+          "bottom": 888
+        }
+      }
+    },
+    "gameStep1": {
+      "wick": 3,
+      "silver": 11,
+      "clues": 1,
+      "obj": "1 / 3",
+      "progress": "33.3333%",
+      "done": "已落笔 · 把潮银压在铜铃下",
+      "next": "启航 · 回音井",
+      "journal": [
+        "✦余烬岬 · 问铃"
+      ],
+      "lit": 1
+    },
+    "gameStep2": {
+      "wick": 4,
+      "silver": 9,
+      "clues": 1,
+      "obj": "2 / 3",
+      "next": "启航 · 无灯湾",
+      "journal": [
+        "◎回音井 · 许愿",
+        "✦余烬岬 · 问铃"
+      ],
+      "lit": 2
+    },
+    "ending": {
+      "hidden": false,
+      "wick": "3",
+      "silver": "12",
+      "clues": "2",
+      "summary": "三座灯屿都留下了你的笔迹。有人选择点亮，有人选择倾听；海图没有标准答案，只有属于你的这一夜。",
+      "obj": "3 / 3",
+      "progress": "100%",
+      "next": "航志已写完 · 重温这一夜",
+      "active": "replayVoyage",
+      "inert": true,
+      "journal": 3
+    },
+    "mobile": {
+      "innerW": 390,
+      "innerH": 844,
+      "scrollW": 390,
+      "scrollH": 1522,
+      "bodyScrollW": 390,
+      "app": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 1522.5,
+        "right": 390,
+        "bottom": 1522.5
+      },
+      "topbar": {
+        "x": 12,
+        "y": 10,
+        "w": 366,
+        "h": 97.8,
+        "right": 378,
+        "bottom": 107.8
+      },
+      "hero": {
+        "x": 12,
+        "y": 117.8,
+        "w": 366,
+        "h": 670.3,
+        "right": 378,
+        "bottom": 788
+      },
+      "site": {
+        "x": 12,
+        "y": 798,
+        "w": 366,
+        "h": 119.7,
+        "right": 378,
+        "bottom": 917.8
+      },
+      "deck": {
+        "x": 12,
+        "y": 927.8,
+        "w": 366,
+        "h": 550.7,
+        "right": 378,
+        "bottom": 1478.5
+      },
+      "footer": {
+        "x": 12,
+        "y": 1488.5,
+        "w": 366,
+        "h": 24,
+        "right": 378,
+        "bottom": 1512.5
+      }
+    },
+    "mobileParts": {
+      "rail": "none",
+      "topbar": {
+        "w": 366,
+        "h": 97.8,
+        "x": 12,
+        "y": 10,
+        "right": 378
+      },
+      "hero": {
+        "w": 366,
+        "h": 670.3,
+        "x": 12,
+        "y": 117.8,
+        "right": 378
+      },
+      "map": {
+        "w": 332,
+        "h": 332,
+        "x": 29,
+        "y": 440,
+        "right": 361
+      },
+      "site": {
+        "w": 366,
+        "h": 119.7,
+        "x": 12,
+        "y": 798,
+        "right": 378
+      },
+      "deck": {
+        "w": 366,
+        "h": 550.7,
+        "x": 12,
+        "y": 927.8,
+        "right": 378
+      },
+      "footer": {
+        "w": 366,
+        "h": 24,
+        "x": 12,
+        "y": 1488.5,
+        "right": 378
+      },
+      "scrollW": 390,
+      "scrollH": 1522
+    },
+    "mobileAtelier": {
+      "open": true,
+      "aria": "false",
+      "x": 9.3,
+      "right": 381.3,
+      "w": 372,
+      "h": 764,
+      "scrollW": 390,
+      "active": "titleInput"
+    },
+    "smallPhone": {
+      "innerW": 360,
+      "innerH": 780,
+      "scrollW": 360,
+      "scrollH": 1501,
+      "bodyScrollW": 360,
+      "app": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 1501.4,
+        "right": 360,
+        "bottom": 1501.4
+      },
+      "topbar": {
+        "x": 12,
+        "y": 10,
+        "w": 336,
+        "h": 97.8,
+        "right": 348,
+        "bottom": 107.8
+      },
+      "hero": {
+        "x": 12,
+        "y": 117.8,
+        "w": 336,
+        "h": 638.7,
+        "right": 348,
+        "bottom": 756.4
+      },
+      "site": {
+        "x": 12,
+        "y": 766.4,
+        "w": 336,
+        "h": 119.7,
+        "right": 348,
+        "bottom": 886.2
+      },
+      "deck": {
+        "x": 12,
+        "y": 896.2,
+        "w": 336,
+        "h": 545.3,
+        "right": 348,
+        "bottom": 1441.4
+      },
+      "footer": {
+        "x": 12,
+        "y": 1451.4,
+        "w": 336,
+        "h": 40,
+        "right": 348,
+        "bottom": 1491.4
+      }
+    }
+  },
+  "endedAt": "2026-12-29T13:38:09.513Z",
+  "passed": 49,
+  "failed": 0
+}

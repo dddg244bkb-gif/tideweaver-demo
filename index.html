@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="abyss" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>雾屿航志 · 可玩界面原型</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.6-.7 5.2-.3 8 1.3 2.8-1.6 5.4-2 8-1.3v13c-2.6-.7-5.2-.3-8 1.3-2.8-1.6-5.4-2-8-1.3zM12 6.8v14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h6m4 0h4M5 17h3m4 0h7M5 12h10m4 0h0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="13" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M5 12h9a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5m4-5h-9a6 6 0 0 0-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-ember" viewBox="0 0 24 24"><path d="M12 3c1 4 4 5.2 4 9a4 4 0 0 1-8 0c0-1.5.7-2.6 1.4-3.4C10 10 12 8 12 3Zm0 18v-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v9m-2.5-6.8c1.8-1 4.6-.3 4.6 1.5 0 2.3-4.2 1.6-4.2 3.9 0 1.8 2.7 2.4 4.6 1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.4-6 9-6 9 6 9 6-3.4 6-9 6-9-6-9-6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-seal" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><path d="M24 8c1 8 8 10 8 19a8 8 0 0 1-16 0c0-3 1.3-5.2 3-6.8.6 2 2 3.1 3.4 3.4C24.2 18 22 13 24 8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M24 37v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-copy">
+        <p class="eyebrow">TIDEWEAVER <span>· 原创交互样板</span></p>
+        <h1 id="topTitle">雾屿航志</h1>
+      </div>
+    </div>
+    <div class="voyage-meter">
+      <div class="vm-label"><span>第 七 夜 · 静 潮</span><span id="progressText">0 / 3 灯屿已踏访</span></div>
+      <div class="vm-track"><i id="progressBar"></i></div>
+      <div class="vm-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="top-actions">
+      <span class="proto-badge"><i></i>PLAYABLE PROTOTYPE</span>
+      <button type="button" class="btn btn-ghost" id="openAtelier"><svg class="icon"><use href="#i-sliders"></use></svg><span>调校工作台</span></button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav class="rail" aria-label="航行手册">
+      <div class="rail-rule"><span>航 海 手 册</span><i></i></div>
+      <button type="button" class="rail-item is-active" data-nav="atlas"><svg class="icon"><use href="#i-compass"></use></svg><span><b>群岛航图</b><small>THE ATLAS</small></span></button>
+      <button type="button" class="rail-item" data-nav="journal"><svg class="icon"><use href="#i-book"></use></svg><span><b>航行手记</b><small>VOYAGE LOG</small></span></button>
+      <button type="button" class="rail-item" data-nav="atelier"><svg class="icon"><use href="#i-sliders"></use></svg><span><b>调校工作台</b><small>THE ATELIER</small></span></button>
+      <div class="rail-spacer"></div>
+      <div class="keeper">
+        <div class="keeper-sigil" aria-hidden="true"><span>灯</span></div>
+        <p class="eyebrow">LUMEN KEEPER</p>
+        <b>绯屿 · 编潮者</b>
+        <small>持灯人 / 第 07 夜</small>
+        <div class="keeper-stars" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i><i>✧</i><i>✧</i></div>
+      </div>
+      <p class="rail-quote">“潮水不记得路，<br>灯记得。”</p>
+      <p class="rail-folio">FOLIO 01 — 07</p>
+    </nav>
+
+    <main class="main-col">
+      <section class="hero" aria-labelledby="displayTitle">
+        <svg class="hero-art" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="artHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" style="stop-color:var(--art-glow);stop-opacity:.72"></stop>
+              <stop offset=".42" style="stop-color:var(--art-glow);stop-opacity:.22"></stop>
+              <stop offset="1" style="stop-color:var(--art-glow);stop-opacity:0"></stop>
+            </radialGradient>
+            <linearGradient id="artMoonFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--art-moon-a)"></stop>
+              <stop offset="1" style="stop-color:var(--art-moon-b)"></stop>
+            </linearGradient>
+            <linearGradient id="artHorizon" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--art-sky);stop-opacity:0"></stop>
+              <stop offset="1" style="stop-color:var(--art-sky);stop-opacity:.86"></stop>
+            </linearGradient>
+          </defs>
+          <g class="art-stars">
+            <circle cx="74" cy="84" r="1.6"></circle><circle cx="148" cy="162" r="1"></circle><circle cx="224" cy="72" r="1.2"></circle><circle cx="342" cy="118" r="1.7" class="flicker"></circle><circle cx="438" cy="62" r="1"></circle><circle cx="516" cy="148" r="1.4"></circle><circle cx="606" cy="76" r="1"></circle><circle cx="933" cy="96" r="1.6" class="flicker"></circle><circle cx="962" cy="282" r="1.2"></circle><circle cx="884" cy="380" r="1"></circle><circle cx="118" cy="312" r="1.3"></circle><circle cx="672" cy="374" r="1.1"></circle><circle cx="548" cy="228" r="1"></circle><circle cx="304" cy="232" r="1.2"></circle>
+            <path d="M690 82h12M696 76v12M230 330h10M235 325v10M915 180h8M919 176v8" class="sparkle"></path>
+          </g>
+          <circle cx="800" cy="216" r="320" fill="url(#artHalo)"></circle>
+          <g class="art-rings" fill="none">
+            <circle cx="800" cy="216" r="174"></circle>
+            <circle cx="800" cy="216" r="212" stroke-dasharray="1 11"></circle>
+            <circle cx="800" cy="216" r="256" stroke-dasharray="28 16 2 16" opacity=".5"></circle>
+            <path d="M800 4v424M588 216h424" opacity=".42"></path>
+            <path d="M650 66l300 300M950 66 650 366" opacity=".25"></path>
+            <path d="m800 9 8 16-8 9-8-9zM800 423l8-16-8-9-8 9zM593 216l16-8 9 8-9 8zM1007 216l-16-8-9 8 9 8z" class="ring-mark"></path>
+          </g>
+          <circle cx="800" cy="216" r="144" fill="url(#artMoonFill)" class="art-moon"></circle>
+          <g class="art-moon-marks" fill="none">
+            <path d="M687 160c56-38 155-48 226-2"></path><path d="M682 244c74 38 169 25 234-24"></path><path d="M730 292c48 28 101 27 146 3"></path><path d="M716 150c22 21 22 61 3 78M850 118c-25 23-21 74 4 94"></path>
+            <circle cx="790" cy="166" r="12"></circle><circle cx="850" cy="262" r="23"></circle><circle cx="738" cy="246" r="8"></circle>
+          </g>
+          <path class="art-ray" d="M800 216 520 70v-8l320 116zM800 216 996 408v22L844 240z"></path>
+          <g class="art-isles">
+            <path class="isle-back" d="M0 490c82-42 151-55 224-29 52 19 82 15 132-6 53-22 103-12 147 17 46 30 85 18 137-10 75-41 146-41 222-5 48 23 91 21 138 5v178H0z"></path>
+            <path class="isle-mid" d="M0 557c94-36 171-19 254 12 53 20 106 15 168-11 83-35 144-25 213 9 72 35 157 4 216-21 52-22 98-18 149 6v74H0z"></path>
+            <path class="isle-front" d="M0 603c100-18 190-39 289-17 95 21 171 33 263 11 113-27 186-40 269-15 66 20 116 26 179 16v46H0z"></path>
+            <g class="art-waves" fill="none">
+              <path d="M40 566c28-9 44-9 72 0s44 9 72 0 44-9 72 0 44 9 72 0"></path>
+              <path d="M486 526c22-7 37-7 59 0s37 7 59 0 37-7 59 0"></path>
+              <path d="M712 588c23-8 38-8 61 0s38 8 61 0 38-8 61 0"></path>
+              <path d="M64 600c20-6 34-6 54 0s34 6 54 0"></path>
+              <path d="M824 470c17-6 30-6 47 0s30 6 47 0"></path>
+            </g>
+            <g class="art-boat">
+              <path d="M570 462c35 8 74 8 108 0l-14 17c-26 5-54 5-80 0z"></path>
+              <path d="M626 452c0-24 9-43 24-57-2 24 1 41 12 57z"></path>
+              <path d="M624 458v16" fill="none"></path>
+              <circle cx="682" cy="457" r="3"></circle><path d="M682 460v10" fill="none"></path>
+            </g>
+          </g>
+          <rect x="0" y="320" width="1000" height="320" fill="url(#artHorizon)" opacity=".25"></rect>
+        </svg>
+        <div class="hero-veil" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="chapter"><span>CHAPTER Ⅳ</span><i></i><span>THE STILL TIDE</span></p>
+          <h2 id="displayTitle">雾屿航志</h2>
+          <p class="hero-sub">当潮汐退到世界尽头，<br>每座孤岛都藏着一盏未熄的灯。</p>
+          <p class="hero-lede">你是一名为雾屿点灯的「编潮者」。踏访三座灯屿，在取舍之间，写下属于这一夜的航志。</p>
+          <div class="hero-btns">
+            <button type="button" class="btn btn-gold" id="nextIsle"><span id="nextIsleText">启航 · 下一座灯屿</span><svg class="icon"><use href="#i-arrow"></use></svg></button>
+            <button type="button" class="btn btn-quiet" id="heroAtelier">打开调校工作台 <span>↗</span></button>
+          </div>
+        </div>
+
+        <div class="map-area" aria-label="群岛航图">
+          <svg class="map-rings" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35"></circle>
+            <circle cx="200" cy="200" r="142" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.5 8" opacity=".6"></circle>
+            <circle cx="200" cy="200" r="108" fill="none" stroke="currentColor" stroke-width=".6" opacity=".28"></circle>
+            <path d="M200 12v376M12 200h376" fill="none" stroke="currentColor" stroke-width=".65" opacity=".3"></path>
+            <path d="M64 64l272 272M336 64 64 336" fill="none" stroke="currentColor" stroke-width=".5" opacity=".22"></path>
+            <path d="M200 22l8 10-8 10-8-10z" fill="currentColor" opacity=".65"></path>
+            <path d="M195 183h10v10h-10z" fill="none" stroke="currentColor" opacity=".45"></path>
+          </svg>
+          <button type="button" class="island island-ember is-active" data-site="ember" aria-pressed="true" aria-label="余烬岬，灯屿">
+            <span class="island-orbit" aria-hidden="true"></span>
+            <span class="island-star">✦</span>
+            <span class="island-label"><b>余烬岬</b><small>EMBER CAPE</small></span>
+          </button>
+          <button type="button" class="island island-well" data-site="well" aria-pressed="false" aria-label="回音井，灯屿">
+            <span class="island-orbit" aria-hidden="true"></span>
+            <span class="island-star">◎</span>
+            <span class="island-label"><b>回音井</b><small>ECHO WELL</small></span>
+          </button>
+          <button type="button" class="island island-bay" data-site="bay" aria-pressed="false" aria-label="无灯湾，灯屿">
+            <span class="island-orbit" aria-hidden="true"></span>
+            <span class="island-star">≈</span>
+            <span class="island-label"><b>无灯湾</b><small>LANTERNLESS BAY</small></span>
+          </button>
+          <div class="chart-caption">THE EMBER ARCHIPELAGO <span>·</span> 潮汐海图 07</div>
+        </div>
+        <div class="hero-serial" aria-hidden="true">LIGHT THE ISLES · 点 亮 灯 屿</div>
+      </section>
+
+      <section class="site-panel" aria-live="polite">
+        <div class="site-glyph" id="siteGlyph" aria-hidden="true">✦</div>
+        <div class="site-copy">
+          <p class="eyebrow"><span id="siteIndex">01</span> / 当前泊点 <span class="dot">·</span> SELECTED BEACON</p>
+          <h3><span id="siteName">余烬岬</span><small id="siteEn">EMBER CAPE</small></h3>
+          <p class="site-desc" id="siteDesc">风把旧王的烽火吹成金色砂砾。灯塔只剩半截，守灯人的铜铃仍在水下轻响。</p>
+        </div>
+        <div class="site-coords" aria-label="坐标"><span>N 31°07′</span><span>E 122°18′</span><small>BEACON 01</small></div>
+      </section>
+    </main>
+
+    <aside class="side-col" id="journal" aria-label="航行手记与控制台">
+      <section class="deck" aria-labelledby="deckTitle">
+        <div class="deck-head">
+          <div><p class="eyebrow">VOYAGE LEDGER</p><h3 id="deckTitle">航行手记</h3></div>
+          <button type="button" class="reset-btn" id="resetVoyage" title="把剧情与资源恢复到初始状态">↺ 重航</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><small><svg class="icon"><use href="#i-ember"></use></svg>余烬灯芯</small><strong><span id="wickNum">3</span><em>/ 5</em></strong></div>
+          <div class="stat"><small><svg class="icon"><use href="#i-coin"></use></svg>潮银</small><strong><span id="silverNum">12</span><em>枚</em></strong></div>
+          <div class="stat"><small><svg class="icon"><use href="#i-eye"></use></svg>潮汐线索</small><strong><span id="clueNum">0</span><em>条</em></strong></div>
+        </div>
+        <div class="objective">
+          <div class="obj-head"><span>本夜目标 <small>· THE ERRAND</small></span><span id="objectiveCount">0 / 3</span></div>
+          <p>踏访并记录三座灯屿</p>
+          <div class="obj-nodes">
+            <span data-obj="ember"><i></i>余烬岬</span><span data-obj="well"><i></i>回音井</span><span data-obj="bay"><i></i>无灯湾</span>
+          </div>
+        </div>
+        <div class="decision">
+          <p class="eyebrow">此刻的抉择 <span class="dot">·</span> YOUR MOVE</p>
+          <h4><span id="choiceSite">余烬岬</span>，如何落笔？</h4>
+          <div class="choices" id="choices"></div>
+        </div>
+        <div class="journal-wrap">
+          <div class="journal-title"><span>灯下随笔 <small>· FIELD NOTES</small></span><span id="turnLabel">NIGHT 07 · 01</span></div>
+          <div class="journal-list" id="journalList" aria-live="polite"></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span><b>操作提示</b> 点击航图上的灯屿，或在右侧选择行动；每一次选择都会写进手记。</span>
+    <span class="footer-tag"><i></i> 原创示例世界 · 离线可玩原型</span>
+  </footer>
+</div>
+
+<section class="atelier" id="atelier" aria-labelledby="atelierTitle" aria-hidden="true">
+  <div class="atelier-head">
+    <div><p class="eyebrow">THE ATELIER <span>· LOCAL TWEAKS</span></p><h3 id="atelierTitle">调校工作台</h3></div>
+    <button type="button" class="icon-btn" id="closeAtelier" aria-label="关闭调校工作台"><svg class="icon"><use href="#i-close"></use></svg></button>
+  </div>
+  <p class="atelier-note">只改界面，不动航程。每次调整都会记入本地历史，可以撤销与重做。</p>
+  <div class="field">
+    <label for="titleInput">作品题名 <span>实时预览 · 最多 12 字</span></label>
+    <input id="titleInput" type="text" maxlength="12" value="雾屿航志" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="field">
+    <label>主题皮肤 <span>同一世界，三种叙述</span></label>
+    <div class="theme-grid">
+      <button type="button" class="theme-opt" data-theme-opt="abyss" aria-pressed="true"><span class="theme-chip chip-abyss"></span><b>深潮铜金</b><small>ABYSS</small></button>
+      <button type="button" class="theme-opt" data-theme-opt="folio" aria-pressed="false"><span class="theme-chip chip-folio"></span><b>烬纸古籍</b><small>FOLIO</small></button>
+      <button type="button" class="theme-opt" data-theme-opt="neon" aria-pressed="false"><span class="theme-chip chip-neon"></span><b>夜航电台</b><small>AFTERGLOW</small></button>
+    </div>
+  </div>
+  <div class="field accent-field">
+    <label>强调色 <span id="accentLabel">跟随主题</span></label>
+    <div class="accent-row">
+      <button type="button" class="accent-dot" data-accent-opt="#f4bd6b" data-accent-name="琥珀金" aria-label="琥珀金" aria-pressed="false" style="--sw:#f4bd6b"></button>
+      <button type="button" class="accent-dot" data-accent-opt="#ff7f73" data-accent-name="珊瑚焰" aria-label="珊瑚焰" aria-pressed="false" style="--sw:#ff7f73"></button>
+      <button type="button" class="accent-dot" data-accent-opt="#65dacb" data-accent-name="青瓷霜" aria-label="青瓷霜" aria-pressed="false" style="--sw:#65dacb"></button>
+      <button type="button" class="accent-dot" data-accent-opt="#c9a2ff" data-accent-name="紫晶雾" aria-label="紫晶雾" aria-pressed="false" style="--sw:#c9a2ff"></button>
+      <button type="button" class="accent-reset" id="resetAccent">恢复主题色</button>
+    </div>
+  </div>
+  <div class="field density-field">
+    <label>界面密度 <span>只改变呼吸感</span></label>
+    <div class="segmented" role="group" aria-label="界面密度">
+      <button type="button" data-density-opt="comfortable" aria-pressed="true">舒展</button>
+      <button type="button" data-density-opt="compact" aria-pressed="false">紧凑</button>
+    </div>
+  </div>
+  <div class="history">
+    <div class="history-head"><span>本地修改历史</span><span id="historyCount">1 / 1</span></div>
+    <div class="undo-row">
+      <button type="button" id="undoBtn" disabled><svg class="icon"><use href="#i-undo"></use></svg>撤销</button>
+      <button type="button" id="redoBtn" disabled><svg class="icon"><use href="#i-redo"></use></svg>重做</button>
+    </div>
+    <ol id="historyList" aria-label="修改历史"></ol>
+  </div>
+  <p class="boundary"><b>原型边界</b> 这是手工脚本驱动的可玩界面样板：主题、题名、强调色与密度是真实可改的本地状态；没有接入大模型、任意作品 JSON 自动生成或任意布局重排。界面中的地名、日志与资源均为原创示例，不是真实用户或商业成绩。</p>
+</section>
+
+<div class="ending" id="ending" hidden>
+  <div class="ending-card" role="dialog" aria-modal="true" aria-labelledby="endingTitle">
+    <div class="ending-seal" aria-hidden="true">✦</div>
+    <p class="eyebrow">VOYAGE COMPLETE <span class="dot">·</span> 第 07 夜</p>
+    <h3 id="endingTitle">潮汐记得点灯的人</h3>
+    <p class="ending-copy" id="endingSummary">三座灯屿都留下了你的笔迹。有人选择点亮，有人选择倾听；海图没有标准答案，只有属于你的这一夜。</p>
+    <div class="ending-stats">
+      <div><small>余烬灯芯</small><strong id="endWick">3</strong></div>
+      <div><small>潮银</small><strong id="endSilver">12</strong></div>
+      <div><small>潮汐线索</small><strong id="endClues">0</strong></div>
+    </div>
+    <div class="ending-actions">
+      <button type="button" class="btn btn-gold" id="replayVoyage">再航一夜</button>
+      <button type="button" class="btn btn-ghost" id="closeEnding">留在航志</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
