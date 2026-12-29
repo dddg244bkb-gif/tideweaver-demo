@@ -38,15 +38,21 @@
   },
   "rules": {
     "bank_rule": "only a unique valid bank row whose bank_reference tokens contain exactly one valid payout_id is linked; date never enables matching, lag_days is shown only; amount/currency must match and value_date must not precede payout_date",
+    "csv_safety": "human-review CSV outputs prefix hazardous free text (leading =,+,-,@,tab,CR,LF or leading whitespace before one) with an apostrophe; numeric columns keep signed decimal formatting; summary.json keeps raw rule/count values; workbook text cells are literal inline strings",
+    "date_contract": "YYYY-MM-DD only (regex [0-9]{4}-[0-9]{2}-[0-9]{2} plus calendar validity)",
     "difference_sign": {
       "bank_difference": "bank_amount - payout_amount",
       "order_difference": "payout_amount - order_net"
     },
     "duplicate_rule": "all copies sharing a duplicated identifier are quarantined; never dedupe-and-sum; related payout is blocked for that layer",
     "fully_reconciled_definition": "at least one payout, zero exceptions, every payout order_status == MATCHED_EXACT and bank_status == MATCHED",
+    "invalid_bank_row_rule": "a nonempty bank row that fails validation and references a valid payout blocks that payout's bank layer (INVALID_BANK_ROW / BANK_PAYOUT_EVIDENCE_BLOCKED); unrelated payouts are not blocked",
+    "money_contract": "fixed decimal tokens only: optional leading '-', ASCII digits, optional '.', no exponent/underscores/thousands separators; at most 15 integer digits and at most field max_places fractional digits (payout/bank amounts 2, events/rounding_adjustment/tolerance 4); arithmetic uses explicit Decimal precision 200",
     "order_net": "sum of valid order_events amounts linked by payout_id; sale/reserve_release positive, fee/refund/chargeback/reserve_hold negative",
+    "payout_id_contract": "^[A-Z][A-Z0-9]{0,11}[-_](?=[A-Z0-9]*[0-9])[A-Z0-9]{3,24}$ ; case-sensitive ASCII, valid ids are single bank-reference tokens; bank references must still match an exact standalone token",
     "rounding_rule": "MATCHED_WITH_ROUNDING only when payout has a non-zero declared rounding_adjustment, payout_amount - order_net == rounding_adjustment, and abs(rounding_adjustment) <= rounding_tolerance; otherwise any difference is manual review",
-    "rounding_tolerance": "0.01"
+    "rounding_tolerance": "0.01",
+    "row_refs": "1-based physical CSV starting line of each record, header is line 1; quoted fields may span physical lines"
   },
   "schema_version": "1.0"
 }

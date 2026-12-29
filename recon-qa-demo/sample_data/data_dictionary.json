@@ -1,13 +1,38 @@
 {
-  "note": "Tideweaver Studio 合成数据对账 QA 字段说明。所有订单号、批次号、客户编号、银行流水号均为虚构占位符；customer_ref 请保持 SYN- 开头。金额单位为各记录 currency 字段所示币种；不包含真实个人、客户或第三方商标数据。",
-  "encoding": "UTF-8（可带 BOM）；首行为表头；日期 YYYY-MM-DD；金额为十进制字符串，不使用千分位。",
+  "note": "Tideweaver Studio 合成数据对账 QA 字段说明。所有订单号、批次号、客户编号、银行流水号均为虚构占位符；customer_ref 请保持 SYN- 开头。金额单位为各记录 currency 字段所示币种；不包含真实个人、客户或第三方商标数据。仅用于合成数据 QA 演示，不是生产会计/安全认证；无网络、无第三方集成。",
+  "encoding": "UTF-8（可带 BOM）；首个非空记录为表头；CSV 使用严格解析（未闭合引号、闭合引号后杂字符、列数与表头不一致均报 InputError，CLI 退出 2），quoted 字段内允许真实换行；空白物理行跳过。row_refs 为 1-based 物理 CSV 记录起始行号（表头通常为第 1 行，首条数据第 2 行）。日期严格 YYYY-MM-DD；金额为固定十进制字符串（不接受科学计数法/千分位/下划线/+ 前缀）。",
+  "contracts": {
+    "date": "先匹配 ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ 再校验日历有效性；拒绝 YYYYMMDD、ISO 周日期及无效日期。",
+    "money": {
+      "grammar": "^-?[0-9]+(?:\\.[0-9]+)?$（去首尾空白后完全匹配）；拒绝指数记法、+ 前缀、千分位、下划线；空金额/超界即 InputError。",
+      "max_integer_digits": 15,
+      "max_fraction_places": {
+        "payout_amount": 2,
+        "bank_amount": 2,
+        "event_amount": 4,
+        "rounding_adjustment": 4,
+        "rounding_tolerance": 4
+      },
+      "exactness": "所有金额运算在显式 Decimal 精度 200 下进行。单个合法值最多 19 位有效数字；N 条求和最多约 19 + ceil(log10(N)) 位，对 N < 10^180 条记录仍精确、无静默舍入。超出契约的金额（如 10^28+0.0001，整数部分 29 位）在解析阶段拒绝为 InputError（CLI 退出 2），不会进入对账或产生 MATCHED_EXACT。"
+    },
+    "payout_id": {
+      "regex": "^[A-Z][A-Z0-9]{0,11}[-_](?=[A-Z0-9]*[0-9])[A-Z0-9]{3,24}$",
+      "summary": "区分大小写的 ASCII 单一 token：仅大写字母/数字及一个 '-' 或 '_' 分隔；前缀 1-12 位（首字符大写字母）、后缀 3-24 位且至少含一位数字，总长 5-37。P-2001、PAYOUT_2026 合规；P.1、1031、P-1、小写、点号/斜杠/冒号/井号/空格/非 ASCII、纯数字、无数字后缀、过短通用 token 拒绝。",
+      "enforcement": "payouts.csv 或 order_events.csv 的非空 payout_id 不合契约时，对账前整份输入以 InputError 拒绝（CLI 退出 2）；空 payout_id 仍按逐行隔离/例外处理。",
+      "bank_reference": "用 [A-Za-z0-9_-]+ 提取独立 token，与有效且非重复的 payout 主档区分大小写完整相等才算引用；不模糊、不子串、不按日期/金额猜测。COUNTER CREDIT 1031 不含有效引用。"
+    },
+    "csv_output_safety": "CSV 是人类复核输出：所有非数值列的自由文本若以 =、+、-、@、tab、CR、LF 开头，或去前导空白后以这些字符开头，则加英文撇号 ' 前缀中和；数值列保持标准有符号数字格式。JSON（summary.json）保留原始值。",
+    "xlsx_output_safety": "xlsx 中所有来自外部/自由文本的文本单元格强制为字面字符串类型（data_type='s'，保留原文，不加撇号、不写公式）；工作表 XML 不含由这些值产生的 <f>。数值单元格为浮点显示快照，精确口径以 CSV/JSON 为准。",
+    "row_refs": "1-based 物理 CSV 记录起始行（非记录序号）；多行 quoted 字段之后的记录起始行包含其物理换行；重复记录给逗号分隔的多个起始行（如 2,4）。",
+    "order_components": "只汇总通过校验、未被隔离且归属于有效 payout 的订单事件，按 payout_id/order_id/event_type/amount 聚合；component_status 为 used_in_order_reconciliation 或 partial_excluded_from_match。被隔离/拒绝事件只在 exceptions.csv / xlsx Exceptions 中追踪。"
+  },
   "files": {
     "orders.csv": {
       "purpose": "合成订单主档，用于确认事件引用的订单存在、币种一致。",
       "required": true,
       "fields": {
         "order_id": "订单唯一标识，非空；同一 ID 多行则全部隔离",
-        "order_date": "订单日期 YYYY-MM-DD",
+        "order_date": "订单日期，严格 YYYY-MM-DD（正则 ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ 且日历有效）",
         "currency": "3 位大写币种代码，如 USD",
         "customer_ref": "虚构客户占位符，非空；建议 SYN-CUST- 开头"
       }
@@ -18,11 +43,11 @@
       "fields": {
         "event_id": "事件唯一标识；重复 ID 的所有副本隔离",
         "order_id": "必须存在于有效 orders.csv",
-        "event_date": "事件日期 YYYY-MM-DD",
+        "event_date": "事件日期，严格 YYYY-MM-DD",
         "event_type": "sale / fee / refund / chargeback / reserve_hold / reserve_release",
-        "amount": "带符号十进制金额，最多 4 位小数。sale 与 reserve_release 必须为正；fee、refund、chargeback、reserve_hold 必须为负；0 无效",
+        "amount": "带符号固定十进制金额，最多 15 位整数、4 位小数，不接受指数记法/千分位/下划线/+ 前缀。sale 与 reserve_release 必须为正；fee、refund、chargeback、reserve_hold 必须为负；0 无效",
         "currency": "3 位大写币种，须与订单主档和 payout 一致",
-        "payout_id": "该事件在结算单中被归入的 payout_id，必须存在于有效 payouts.csv",
+        "payout_id": "该事件在结算单中被归入的 payout_id，非空值须先满足 payout_id 契约（否则整单 InputError 退出 2），且必须存在于有效 payouts.csv",
         "memo": "虚构说明，可为空，不参与金额计算"
       }
     },
@@ -30,30 +55,30 @@
       "purpose": "平台结算单主档（每笔 payout 一条），表示应到账金额；batch_id 为描述性批次标签，不单独核对批次汇总。",
       "required": true,
       "fields": {
-        "payout_id": "结算单唯一标识；同一 ID 多行则全部隔离",
-        "payout_date": "结算日期 YYYY-MM-DD",
-        "batch_id": "虚构批次标签，非空",
-        "amount": "结算单金额，正数，最多 2 位小数",
+        "payout_id": "结算单唯一标识；须满足 contracts.payout_id.regex（非空不合规即整单 InputError）；同一 ID 多行则全部隔离",
+        "payout_date": "结算日期，严格 YYYY-MM-DD",
+        "batch_id": "虚构批次标签，非空；在 CSV/JSON 保留原始值，CSV 中对公式触发前缀加撇号，xlsx 中为字面字符串",
+        "amount": "结算单金额，正数，固定十进制，最多 15 位整数、2 位小数",
         "currency": "3 位大写币种",
-        "rounding_adjustment": "平台声明的舍入调整，最多 4 位小数，可空（空按 0 处理）。仅当 amount - 订单净额 == 此值且绝对值不超过容差时才显示为 MATCHED_WITH_ROUNDING"
+        "rounding_adjustment": "平台声明的舍入调整，固定十进制，最多 15 位整数、4 位小数，可空（空按 0 处理）。仅当 amount - 订单净额 == 此值且绝对值不超过容差时才显示为 MATCHED_WITH_ROUNDING"
       }
     },
     "bank_deposits.csv": {
-      "purpose": "银行入账流水（每笔到账一行）。与 payout 的唯一联系是 bank_reference 中完整且唯一的 payout_id token；金额和日期从不用来猜归属。",
+      "purpose": "银行入账流水（每笔到账一行）。与 payout 的唯一联系是 bank_reference 中完整且唯一的有效 payout_id token；金额和日期从不用来猜归属。任何非空但字段校验失败且引用有效 payout 的银行行记 INVALID_BANK_ROW，并阻断该 payout 的银行层自动匹配（已匹配的有效行转 BANK_PAYOUT_EVIDENCE_BLOCKED / MANUAL_REVIEW；仅无效引用行则 payout 为 MANUAL_REVIEW 而非 UNMATCHED）；未知/无法解析的引用不阻断无关 payout。",
       "required": true,
       "fields": {
-        "bank_txn_id": "银行流水唯一标识；同一 ID 多行则全部隔离",
-        "value_date": "银行到账日期 YYYY-MM-DD；允许晚于 payout_date，早于则人工复核",
-        "amount": "到账金额，正数，最多 2 位小数",
+        "bank_txn_id": "银行流水唯一标识；非空且同一 ID 多行则全部隔离并阻断相关 payout；空的非空行记 INVALID_BANK_ROW 并阻断其引用的有效 payout",
+        "value_date": "银行到账日期，严格 YYYY-MM-DD；允许晚于 payout_date，早于则人工复核",
+        "amount": "到账金额，正数，固定十进制，最多 15 位整数、2 位小数",
         "currency": "3 位大写币种，须与所引用 payout 一致",
-        "bank_reference": "银行摘要。按空白和标点切分后，与 payout_id 完全相同（区分大小写）的 token 才算引用；空摘要不匹配"
+        "bank_reference": "银行摘要。按 [A-Za-z0-9_-]+ 提取独立 token，与有效且非重复 payout_id 区分大小写完整相等才算引用；空摘要或不含有效引用不匹配。CSV 导出时危险公式前缀加撇号中和，JSON/xlsx 保留原文（xlsx 为字面字符串）。"
       }
     },
     "config.json": {
       "purpose": "场景级规则参数。",
       "required": false,
       "fields": {
-        "rounding_tolerance": "非负十进制字符串，最多 4 位小数，默认 0.01；只用于有匹配声明舍入调整的小额差异。CLI --tolerance 可覆盖。"
+        "rounding_tolerance": "固定十进制非负字符串，最多 15 位整数、4 位小数，默认 0.01；只用于有匹配声明舍入调整的小额差异。CLI --tolerance 可覆盖并受同一契约约束；非法值 InputError 退出 2。"
       }
     }
   }

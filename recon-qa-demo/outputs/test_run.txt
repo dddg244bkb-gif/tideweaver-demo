@@ -1,10 +1,28 @@
-Actual local test run log
-$ python -m unittest discover -s tests -v
-[exit code 0]
+Recon QA test run log (final repaired engine)
+Working directory: D:/BOT/income/portfolio/recon_qa_demo
+Environment: PYTHONDONTWRITEBYTECODE=1, PYTHONIOENCODING=utf-8
+
+=== Section 1: full test suite (Python 3.13.14 + openpyxl 3.1.5) ===
+$ python -B -m unittest discover -s tests -v
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
 test_08_workbook_sheets_values_and_no_formulas (test_recon.OutputContractTests.test_08_workbook_sheets_values_and_no_formulas) ... ok
 test_09_outputs_are_byte_deterministic (test_recon.OutputContractTests.test_09_outputs_are_byte_deterministic) ... ok
 test_10_cli_exit_codes_tolerance_and_optional_xlsx (test_recon.OutputContractTests.test_10_cli_exit_codes_tolerance_and_optional_xlsx) ... ok
 test_11_money_string_is_exact_decimal (test_recon.OutputContractTests.test_11_money_string_is_exact_decimal) ... ok
+test_17_stale_workbook_mode_switch_and_openpyxl_preflight (test_recon.OutputContractTests.test_17_stale_workbook_mode_switch_and_openpyxl_preflight) ... ok
+test_18_row_refs_are_physical_start_lines_with_multiline_fields (test_recon.OutputContractTests.test_18_row_refs_are_physical_start_lines_with_multiline_fields) ... ok
+test_19_csv_neutralizes_formula_like_free_text_and_keeps_numeric_columns (test_recon.OutputContractTests.test_19_csv_neutralizes_formula_like_free_text_and_keeps_numeric_columns) ... ok
+test_20_xlsx_forces_literal_strings_and_xml_has_no_formulas (test_recon.OutputContractTests.test_20_xlsx_forces_literal_strings_and_xml_has_no_formulas) ... ok
+test_21_cli_output_path_errors_are_concise_exit_2 (test_recon.OutputContractTests.test_21_cli_output_path_errors_are_concise_exit_2) ... ok
+test_22_order_components_only_include_unisolated_valid_events (test_recon.OutputContractTests.test_22_order_components_only_include_unisolated_valid_events) ... ok
+test_12_strict_csv_rejects_unclosed_quote_and_malformed_row_widths (test_recon.RegressionAndSecurityTests.test_12_strict_csv_rejects_unclosed_quote_and_malformed_row_widths) ... ok
+test_13_invalid_bank_rows_block_referenced_payout_only (test_recon.RegressionAndSecurityTests.test_13_invalid_bank_rows_block_referenced_payout_only) ... ok
+test_14_money_bounds_precision_and_grammar (test_recon.RegressionAndSecurityTests.test_14_money_bounds_precision_and_grammar) ... ok
+test_15_dates_strict_iso_only (test_recon.RegressionAndSecurityTests.test_15_dates_strict_iso_only) ... ok
+test_16_payout_id_contract_and_standalone_bank_tokens (test_recon.RegressionAndSecurityTests.test_16_payout_id_contract_and_standalone_bank_tokens) ... ok
 test_01_clean_is_fully_reconciled (test_recon.SampleScenarioTests.test_01_clean_is_fully_reconciled) ... ok
 test_02_demo_expected_exceptions_and_no_guessing (test_recon.SampleScenarioTests.test_02_demo_expected_exceptions_and_no_guessing) ... ok
 test_03_rounding_only_with_matching_declaration_and_tolerance (test_recon.SampleScenarioTests.test_03_rounding_only_with_matching_declaration_and_tolerance) ... ok
@@ -14,6 +32,40 @@ test_06_duplicate_payout_and_invalid_event_block_only_affected_layer (test_recon
 test_07_bank_predate_currency_and_amount_checks (test_recon.SampleScenarioTests.test_07_bank_predate_currency_and_amount_checks) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 2.436s
+Ran 22 tests in 6.053s
 
 OK
+
+=== Section 2: standard-library-only run (site-packages disabled; openpyxl unavailable) ===
+$ python -B -S -m unittest discover -s tests -v
+exit_code: 0
+--- stdout ---
+
+--- stderr ---
+test_08_workbook_sheets_values_and_no_formulas (test_recon.OutputContractTests.test_08_workbook_sheets_values_and_no_formulas) ... skipped 'openpyxl 未安装（可选 xlsx 测试跳过）'
+test_09_outputs_are_byte_deterministic (test_recon.OutputContractTests.test_09_outputs_are_byte_deterministic) ... ok
+test_10_cli_exit_codes_tolerance_and_optional_xlsx (test_recon.OutputContractTests.test_10_cli_exit_codes_tolerance_and_optional_xlsx) ... ok
+test_11_money_string_is_exact_decimal (test_recon.OutputContractTests.test_11_money_string_is_exact_decimal) ... ok
+test_17_stale_workbook_mode_switch_and_openpyxl_preflight (test_recon.OutputContractTests.test_17_stale_workbook_mode_switch_and_openpyxl_preflight) ... ok
+test_18_row_refs_are_physical_start_lines_with_multiline_fields (test_recon.OutputContractTests.test_18_row_refs_are_physical_start_lines_with_multiline_fields) ... ok
+test_19_csv_neutralizes_formula_like_free_text_and_keeps_numeric_columns (test_recon.OutputContractTests.test_19_csv_neutralizes_formula_like_free_text_and_keeps_numeric_columns) ... ok
+test_20_xlsx_forces_literal_strings_and_xml_has_no_formulas (test_recon.OutputContractTests.test_20_xlsx_forces_literal_strings_and_xml_has_no_formulas) ... skipped 'openpyxl 未安装（可选 xlsx 测试跳过）'
+test_21_cli_output_path_errors_are_concise_exit_2 (test_recon.OutputContractTests.test_21_cli_output_path_errors_are_concise_exit_2) ... ok
+test_22_order_components_only_include_unisolated_valid_events (test_recon.OutputContractTests.test_22_order_components_only_include_unisolated_valid_events) ... ok
+test_12_strict_csv_rejects_unclosed_quote_and_malformed_row_widths (test_recon.RegressionAndSecurityTests.test_12_strict_csv_rejects_unclosed_quote_and_malformed_row_widths) ... ok
+test_13_invalid_bank_rows_block_referenced_payout_only (test_recon.RegressionAndSecurityTests.test_13_invalid_bank_rows_block_referenced_payout_only) ... ok
+test_14_money_bounds_precision_and_grammar (test_recon.RegressionAndSecurityTests.test_14_money_bounds_precision_and_grammar) ... ok
+test_15_dates_strict_iso_only (test_recon.RegressionAndSecurityTests.test_15_dates_strict_iso_only) ... ok
+test_16_payout_id_contract_and_standalone_bank_tokens (test_recon.RegressionAndSecurityTests.test_16_payout_id_contract_and_standalone_bank_tokens) ... ok
+test_01_clean_is_fully_reconciled (test_recon.SampleScenarioTests.test_01_clean_is_fully_reconciled) ... ok
+test_02_demo_expected_exceptions_and_no_guessing (test_recon.SampleScenarioTests.test_02_demo_expected_exceptions_and_no_guessing) ... ok
+test_03_rounding_only_with_matching_declaration_and_tolerance (test_recon.SampleScenarioTests.test_03_rounding_only_with_matching_declaration_and_tolerance) ... ok
+test_04_missing_and_ambiguous_bank_references_are_not_guessed (test_recon.SampleScenarioTests.test_04_missing_and_ambiguous_bank_references_are_not_guessed) ... ok
+test_05_multiple_bank_references_and_duplicate_bank_rows (test_recon.SampleScenarioTests.test_05_multiple_bank_references_and_duplicate_bank_rows) ... ok
+test_06_duplicate_payout_and_invalid_event_block_only_affected_layer (test_recon.SampleScenarioTests.test_06_duplicate_payout_and_invalid_event_block_only_affected_layer) ... ok
+test_07_bank_predate_currency_and_amount_checks (test_recon.SampleScenarioTests.test_07_bank_predate_currency_and_amount_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.053s
+
+OK (skipped=2)

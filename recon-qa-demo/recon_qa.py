@@ -8,6 +8,9 @@ Layers:
 
 Only the Python standard library is required. openpyxl is optional and used
 only to render a human-readable workbook; CSV and JSON are the canonical outputs.
+Security/validity contracts: strict CSV parsing, bounded fixed-decimal money tokens with
+Decimal precision 200, a lexical payout_id contract, literal-string xlsx cells, and
+apostrophe-neutralized hazardous free text in human-review CSV exports.
 """
 from __future__ import annotations
 
@@ -15,12 +18,13 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +39,37 @@ REQUIRED_COLUMNS = {
 EVENT_TYPES = ("sale", "fee", "refund", "chargeback", "reserve_hold", "reserve_release")
 EVENT_SIGN = {"sale": 1, "reserve_release": 1, "fee": -1, "refund": -1, "chargeback": -1, "reserve_hold": -1}
 TOKEN_RE = re.compile(r"[A-Za-z0-9_-]+")
+
+# Money contract: fixed decimal tokens only (no exponent/underscores/thousands separators).
+# Every token has at most MAX_INT_DIGITS integer digits and at most the field's max_places
+# fractional digits (<= 4). All reconciliation arithmetic runs under DECIMAL_PRECISION = 200:
+# a single value needs <= 19 significant digits (15 integer + 4 fractional); summing N of
+# them needs <= 19 + ceil(log10(N)) digits, so 200 digits is exact for N < 10**180 entries
+# (far beyond any dataset that can fit in memory). No rounding occurs in sums/subtractions.
+MAX_INT_DIGITS = 15
+MAX_FRACTION_PLACES = 4
+DECIMAL_PRECISION = 200
+MONEY_RE = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
+DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+# payout_id contract (case-sensitive ASCII token): prefix starts with an uppercase letter,
+# 1-12 chars [A-Z0-9], one '-' or '_' separator, suffix 3-24 chars [A-Z0-9] containing at
+# least one digit; total length 5-37. This keeps every valid id a single TOKEN_RE token and
+# rejects dots/slashes/non-ASCII/pure numeric/short generic tokens that bank memos collide with.
+PAYOUT_ID_PATTERN = r"^[A-Z][A-Z0-9]{0,11}[-_](?=[A-Z0-9]*[0-9])[A-Z0-9]{3,24}$"
+PAYOUT_ID_RE = re.compile(r"[A-Z][A-Z0-9]{0,11}[-_](?=[A-Z0-9]*[0-9])[A-Z0-9]{3,24}")
+FORMULA_TRIGGERS = ("=", "+", "-", "@", "\t", "\r", "\n")
+FORMULA_LEADING_STRIP = " \t\r\n"
+XLSX_NAME = "recon_qa_demo.xlsx"
+CANONICAL_OUTPUT_FILES = ("summary.json", "summary.csv", "payout_reconciliation.csv", "bank_matches.csv", "exceptions.csv", "order_components.csv")
+# Columns that are legitimate generated numerics (money strings / counts / lag days) and must
+# never receive the CSV apostrophe prefix, even when a negative number starts with '-'.
+NUMERIC_CSV_COLUMNS = {
+    "summary.csv": frozenset({"value"}),  # true/false, tolerance, counts, signed totals, hashes: no external free text
+    "payout_reconciliation.csv": frozenset({"payout_amount", "order_net", "order_rounding_adjustment", "order_difference", "bank_amount", "bank_difference", "bank_lag_days"}),
+    "bank_matches.csv": frozenset({"bank_amount", "payout_amount", "difference", "lag_days"}),
+    "exceptions.csv": frozenset({"expected_amount", "actual_amount", "difference"}),
+    "order_components.csv": frozenset({"amount", "event_count"}),
+}
 
 PAYOUT_COLUMNS = [
     "payout_id", "batch_id", "payout_date", "currency", "payout_amount", "order_net",
@@ -129,15 +164,20 @@ def parse_decimal_value(raw: Any, *, max_places: int, zero_ok: bool = False) -> 
     text = ("" if raw is None else str(raw)).strip()
     if not text:
         raise ValueError("金额为空")
+    if not MONEY_RE.fullmatch(text):
+        raise ValueError(f"金额 {text!r} 须为固定十进制写法（可选负号、数字、至多 {max_places} 位小数；不接受科学计数法/千分位/下划线）")
+    unsigned = text[1:] if text.startswith("-") else text
+    whole, _dot, frac = unsigned.partition(".")
+    if len(whole) > MAX_INT_DIGITS:
+        raise ValueError(f"金额 {text!r} 整数部分超过 {MAX_INT_DIGITS} 位上限")
+    if len(frac) > max_places:
+        raise ValueError(f"金额 {text!r} 超过 {max_places} 位小数")
     try:
         value = Decimal(text)
     except InvalidOperation as exc:
         raise ValueError(f"无法解析金额 {text!r}") from exc
     if not value.is_finite():
         raise ValueError("金额必须是有限数字")
-    exponent = value.as_tuple().exponent
-    if not isinstance(exponent, int) or exponent < -max_places:
-        raise ValueError(f"金额 {text!r} 超过 {max_places} 位小数")
     if value == 0:
         if not zero_ok:
             raise ValueError("金额不能为 0")
@@ -147,11 +187,22 @@ def parse_decimal_value(raw: Any, *, max_places: int, zero_ok: bool = False) -> 
 
 def parse_iso_date(raw: Any) -> date:
     text = ("" if raw is None else str(raw)).strip()
+    if not DATE_RE.fullmatch(text):
+        raise ValueError(f"日期须严格为 YYYY-MM-DD: {text!r}")
     try:
         return date.fromisoformat(text)
     except ValueError as exc:
-        raise ValueError(f"日期不是 YYYY-MM-DD: {text!r}") from exc
+        raise ValueError(f"日期不是有效的 YYYY-MM-DD: {text!r}") from exc
 
+
+def valid_payout_id(text: str) -> bool:
+    return isinstance(text, str) and PAYOUT_ID_RE.fullmatch(text) is not None
+
+
+def payout_id_contract_message() -> str:
+    return ("payout_id 须符合契约 " + PAYOUT_ID_PATTERN + "：仅允许 ASCII 大写字母/数字及一个 '-' 或 '_' 分隔；"
+            "前缀 1-12 位（首字符大写字母）、后缀 3-24 位且至少含一位数字，总长 5-37；"
+            "拒绝点号/斜杠/冒号/井号/非 ASCII/空格/小写/纯数字/无数字后缀/过短通用 token。")
 
 def parse_currency(raw: Any) -> str:
     text = ("" if raw is None else str(raw)).strip()
@@ -161,30 +212,68 @@ def parse_currency(raw: Any) -> str:
 
 
 def read_csv_table(path: Path, required: tuple[str, ...]) -> list[tuple[int, dict[str, str]]]:
+    """Strictly parse a CSV table. Returns (physical_start_line, row) with 1-based physical
+    line numbers including the header (header = line 1). Embedded newlines inside quoted
+    fields are allowed; the reported line is the record's first physical line. Unclosed
+    quotes, stray characters after a closing quote, and row-width mismatches raise InputError."""
     if not path.is_file():
         raise InputError(f"缺少输入文件: {path}")
     try:
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
-            reader = csv.DictReader(handle)
-            if reader.fieldnames is None:
-                raise InputError(f"输入文件为空或缺少表头: {path}")
-            headers = [h.strip() for h in reader.fieldnames if h is not None]
-            missing = [c for c in required if c not in headers]
-            if missing:
-                raise InputError(f"{path.name} 缺少列: {', '.join(missing)}")
+            reader = csv.reader(handle, strict=True)
+            header: list[str] | None = None
+            headers: list[str] = []
             rows: list[tuple[int, dict[str, str]]] = []
-            for line_no, raw in enumerate(reader, start=2):
-                row = {}
-                for key in headers:
-                    val = raw.get(key, "")
-                    row[key] = val.strip() if isinstance(val, str) else ""
-                rows.append((line_no, row))
+            line_before = 0
+            while True:
+                try:
+                    record = next(reader)
+                except StopIteration:
+                    break
+                except csv.Error as exc:
+                    raise InputError(
+                        f"{path.name} CSV 结构错误（物理第 {line_before + 1} 行起，解析至第 {reader.line_num} 行）: {exc}"
+                    ) from exc
+                start_line = line_before + 1
+                line_before = reader.line_num
+                if not record:
+                    continue  # blank physical line
+                if header is None:
+                    header = record
+                    headers = [h.strip() for h in header]
+                    if any(not h for h in headers):
+                        raise InputError(f"{path.name} 表头含空列名")
+                    if len(set(headers)) != len(headers):
+                        raise InputError(f"{path.name} 表头含重复列名")
+                    missing = [c for c in required if c not in headers]
+                    if missing:
+                        raise InputError(f"{path.name} 缺少列: {', '.join(missing)}")
+                    continue
+                if len(record) != len(header):
+                    raise InputError(
+                        f"{path.name} 物理第 {start_line} 行列数与表头不一致（表头 {len(header)} 列，实际 {len(record)} 列）"
+                    )
+                row = {headers[i]: record[i].strip() for i in range(len(header))}
+                rows.append((start_line, row))
+            if header is None:
+                raise InputError(f"输入文件为空或缺少表头: {path}")
             return rows
     except InputError:
         raise
     except (OSError, UnicodeError, csv.Error) as exc:
         raise InputError(f"读取 {path} 失败: {exc}") from exc
 
+
+def csv_safe_text(value: Any) -> Any:
+    """Human-review CSV only: prefix free text that could start a spreadsheet formula with
+    an apostrophe (OWASP-style). Leading spaces/tabs/CR/LF before a trigger also count.
+    Legitimate numeric columns are exempted by the caller via NUMERIC_CSV_COLUMNS."""
+    if not isinstance(value, str) or value == "":
+        return value
+    probe = value.lstrip(FORMULA_LEADING_STRIP)
+    if value[0] in FORMULA_TRIGGERS or (probe and probe[0] in FORMULA_TRIGGERS):
+        return "'" + value
+    return value
 
 def extract_tokens(text: str) -> set[str]:
     return set(TOKEN_RE.findall(text or ""))
@@ -194,15 +283,24 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def write_csv_file(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> None:
+def write_csv_file(path: Path, columns: list[str], rows: list[dict[str, Any]],
+                   numeric_columns: frozenset[str] = frozenset()) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         for row in rows:
-            writer.writerow({col: "" if row.get(col) is None else row.get(col) for col in columns})
+            out: dict[str, Any] = {}
+            for col in columns:
+                val = row.get(col)
+                if val is None:
+                    val = ""
+                if col not in numeric_columns and isinstance(val, str):
+                    val = csv_safe_text(val)
+                out[col] = val
+            writer.writerow(out)
 
 
-def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[str, Any]:
+def _reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[str, Any]:
     input_dir = Path(input_dir)
     if not input_dir.is_dir():
         raise InputError(f"输入目录不存在: {input_dir}")
@@ -229,6 +327,16 @@ def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[st
     raw_events = raw_tables["order_events.csv"]
     raw_payouts = raw_tables["payouts.csv"]
     raw_bank = raw_tables["bank_deposits.csv"]
+
+    # ---------- 0. payout_id lexical contract (fail-closed, before reconciliation) ----------
+    for line, row in raw_payouts:
+        pid = row["payout_id"]
+        if pid and not valid_payout_id(pid):
+            raise InputError(f"payouts.csv 物理第 {line} 行 payout_id={pid!r} 无效；{payout_id_contract_message()}")
+    for line, row in raw_events:
+        pid = row["payout_id"]
+        if pid and not valid_payout_id(pid):
+            raise InputError(f"order_events.csv 物理第 {line} 行 payout_id={pid!r} 无效；{payout_id_contract_message()}")
 
     input_hashes = {name: sha256_file(input_dir / name) for name in INPUT_FILES}
     if config_path.is_file():
@@ -473,7 +581,15 @@ def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[st
         except ValueError as exc:
             errs.append(str(exc)); currency = ""
         if errs:
-            add_issue("bank", "INVALID_BANK_ROW", bid, row_refs=str(line), currency=currency,
+            # Any nonempty bank row that references valid payout id(s) but fails validation
+            # quarantines its evidence and blocks automatic bank matching for those payouts,
+            # exactly like duplicate/ambiguous bank evidence. Unknown/unparseable references
+            # never block unrelated payouts.
+            refs = sorted(extract_tokens(row["bank_reference"]) & all_payout_ids)
+            for pid in refs:
+                if pid in payouts:
+                    blocked_bank[pid].add("INVALID_BANK_ROW")
+            add_issue("bank", "INVALID_BANK_ROW", bid, related_id="|".join(refs), row_refs=str(line), currency=currency,
                       description="；".join(errs),
                       review_action="修正银行入账的日期、正金额（最多 2 位小数）或币种后重跑。")
         else:
@@ -826,6 +942,12 @@ def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[st
             "bank_rule": "only a unique valid bank row whose bank_reference tokens contain exactly one valid payout_id is linked; date never enables matching, lag_days is shown only; amount/currency must match and value_date must not precede payout_date",
             "difference_sign": {"order_difference": "payout_amount - order_net", "bank_difference": "bank_amount - payout_amount"},
             "duplicate_rule": "all copies sharing a duplicated identifier are quarantined; never dedupe-and-sum; related payout is blocked for that layer",
+            "invalid_bank_row_rule": "a nonempty bank row that fails validation and references a valid payout blocks that payout's bank layer (INVALID_BANK_ROW / BANK_PAYOUT_EVIDENCE_BLOCKED); unrelated payouts are not blocked",
+            "money_contract": "fixed decimal tokens only: optional leading '-', ASCII digits, optional '.', no exponent/underscores/thousands separators; at most 15 integer digits and at most field max_places fractional digits (payout/bank amounts 2, events/rounding_adjustment/tolerance 4); arithmetic uses explicit Decimal precision 200",
+            "payout_id_contract": PAYOUT_ID_PATTERN + " ; case-sensitive ASCII, valid ids are single bank-reference tokens; bank references must still match an exact standalone token",
+            "date_contract": "YYYY-MM-DD only (regex [0-9]{4}-[0-9]{2}-[0-9]{2} plus calendar validity)",
+            "csv_safety": "human-review CSV outputs prefix hazardous free text (leading =,+,-,@,tab,CR,LF or leading whitespace before one) with an apostrophe; numeric columns keep signed decimal formatting; summary.json keeps raw rule/count values; workbook text cells are literal inline strings",
+            "row_refs": "1-based physical CSV starting line of each record, header is line 1; quoted fields may span physical lines",
             "fully_reconciled_definition": "at least one payout, zero exceptions, every payout order_status == MATCHED_EXACT and bank_status == MATCHED",
         },
         "counts": counts,
@@ -839,6 +961,14 @@ def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[st
         "exception_rows": exception_rows,
         "component_rows": component_rows,
     }
+
+
+def reconcile(input_dir: Path, tolerance_override: str | None = None) -> dict[str, Any]:
+    """Run reconciliation with explicit high Decimal precision so bounded fixed-decimal
+    money tokens are added/subtracted/compared exactly (no silent context rounding)."""
+    with localcontext() as ctx:
+        ctx.prec = DECIMAL_PRECISION
+        return _reconcile(input_dir, tolerance_override)
 
 
 def build_summary_rows(summary: dict[str, Any]) -> list[dict[str, str]]:
@@ -870,8 +1000,40 @@ def build_summary_rows(summary: dict[str, Any]) -> list[dict[str, str]]:
     return rows
 
 
-def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[str, str]],
-                   bank_rows: list[dict[str, str]], exception_rows: list[dict[str, str]],
+def _normalize_xlsx_archive(path: Path) -> None:
+    """Rewrite xlsx ZIP entries with fixed metadata timestamps; openpyxl otherwise stamps
+    ZIP members with wall-clock time, which makes builds differ across 2-second boundaries."""
+    import zipfile
+
+    with zipfile.ZipFile(path, "r") as zin:
+        entries = []
+        for info in zin.infolist():
+            data = zin.read(info.filename)
+            if info.filename == "docProps/core.xml":
+                # openpyxl overwrites dcterms:modified with wall-clock UTC during save; pin it.
+                text = data.decode("utf-8")
+                text = re.sub(r"(<dcterms:created[^>]*>)[^<]*(</dcterms:created>)", r"\g<1>2026-01-01T00:00:00Z\g<2>", text)
+                text = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)", r"\g<1>2026-01-01T00:00:00Z\g<2>", text)
+                data = text.encode("utf-8")
+            entries.append((info.filename, data, info.compress_type))
+    normalized = path.with_name(path.name + ".norm")
+    try:
+        with zipfile.ZipFile(normalized, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+            for name, data, compress_type in entries:
+                info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+                info.compress_type = compress_type
+                info.external_attr = 0o600 << 16
+                zout.writestr(info, data)
+        os.replace(normalized, path)
+    except BaseException:
+        try:
+            normalized.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[str, str]],                   bank_rows: list[dict[str, str]], exception_rows: list[dict[str, str]],
                    component_rows: list[dict[str, str]]) -> None:
     """Optional xlsx presentation layer. CSV/JSON are canonical; cells are value snapshots, not formulas."""
     from datetime import datetime
@@ -898,12 +1060,14 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
 
     ws.merge_cells("A1:D1")
     ws["A1"] = "Tideweaver Studio | Synthetic Recon QA Summary"
+    ws["A1"].data_type = "s"
     ws["A1"].font = font_title
     ws["A1"].fill = fill_navy
     ws["A1"].alignment = Alignment(horizontal="left", vertical="center")
     ws.row_dimensions[1].height = 28
     ws.merge_cells("A2:D2")
     ws["A2"] = "合成虚构数据 QA 样张，不构成会计、审计或税务意见；与任何支付/电商/会计平台无集成。CSV/JSON 为精确结果，xlsx 仅为显示快照。"
+    ws["A2"].data_type = "s"
     ws["A2"].font = font_sub
     ws["A2"].fill = fill_red_notice
     ws["A2"].alignment = Alignment(wrap_text=True, vertical="center")
@@ -911,6 +1075,7 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
 
     for col, label in enumerate(("Section", "Metric", "Value", "Note"), start=1):
         cell = ws.cell(row=4, column=col, value=label)
+        cell.data_type = "s"
         cell.font = font_h
         cell.fill = fill_navy
         cell.border = border
@@ -920,6 +1085,7 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
     for r_idx, item in enumerate(summary_rows, start=5):
         for c_idx, key in enumerate(("section", "metric", "value", "note"), start=1):
             cell = ws.cell(row=r_idx, column=c_idx, value=item[key])
+            cell.data_type = "s"  # summary cells are text snapshots; never let '=' become a formula
             cell.font = font_body
             cell.border = border
             cell.alignment = Alignment(vertical="top", wrap_text=(key == "note"))
@@ -933,19 +1099,23 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
     ws.column_dimensions["D"].width = 72
 
     notes_start = 5 + len(summary_rows) + 1
-    ws.cell(row=notes_start, column=1, value="Review notes").font = Font(name="Arial", size=11, bold=True, color=navy)
+    notes_title = ws.cell(row=notes_start, column=1, value="Review notes")
+    notes_title.data_type = "s"
+    notes_title.font = Font(name="Arial", size=11, bold=True, color=navy)
     review_notes = [
         "1. Synthetic fictional data only. No real customers, individuals, bank accounts or third-party marks were used.",
         "2. Order net = sum of valid signed order_events linked by payout_id. Fees/refunds/chargebacks/reserve_hold are negative; sale/reserve_release are positive.",
         "3. MATCHED_EXACT = payout equals order net. MATCHED_WITH_ROUNDING requires a declared adjustment equal to the difference and within rounding_tolerance; both difference and adjustment stay visible.",
-        "4. MANUAL_REVIEW / UNMATCHED rows are not resolved automatically. Unknown, missing or duplicate evidence blocks the affected layer; bank deposits with no/unknown reference are never guessed by amount or date.",
-        "5. Bank matching uses a unique valid bank row whose bank_reference contains exactly one valid payout_id token. Cross-day receipt is allowed and lag_days is shown; matched bank rows require same currency, equal amount and value_date not earlier than payout_date.",
-        "6. CSV/JSON outputs are canonical Decimal-string results. Workbook cells are value snapshots (no formulas, no macros); numeric cells are float formatting only and must not be used to re-compute reconciliation.",
+        "4. MANUAL_REVIEW / UNMATCHED rows are not resolved automatically. Unknown, missing, duplicate or invalid evidence (including an invalid bank row that references a valid payout) blocks the affected layer; bank deposits with no/unknown reference are never guessed by amount or date.",
+        "5. Bank matching uses a unique valid bank row whose bank_reference contains exactly one valid payout_id token. payout_id must match ^[A-Z][A-Z0-9]{0,11}[-_](?=[A-Z0-9]*[0-9])[A-Z0-9]{3,24}$ (ASCII uppercase; pure numeric/short generic tokens rejected). Cross-day receipt is allowed and lag_days is shown; matched bank rows require same currency, equal amount and value_date not earlier than payout_date.",
+        "6. CSV/JSON outputs are canonical exact Decimal-string results. CSV is human-review output: hazardous free-text values are visually prefixed with an apostrophe for spreadsheet safety; summary.json keeps raw values. Workbook text cells are forced to literal inline strings (no formulas, no macros); numeric cells are float formatting only and must not be used to re-compute reconciliation.",
+        "7. row_refs is the 1-based physical CSV starting line of each record (header is line 1; quoted fields may span physical lines). Order_Components lists only unisolated valid events; quarantined/rejected evidence is traced in Exceptions.",
     ]
     for offset, text in enumerate(review_notes, start=1):
         row = notes_start + offset
         ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=4)
         cell = ws.cell(row=row, column=1, value=text)
+        cell.data_type = "s"
         cell.font = font_body
         cell.alignment = Alignment(wrap_text=True, vertical="top")
         ws.row_dimensions[row].height = 30
@@ -975,6 +1145,7 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
         sheet.sheet_view.showGridLines = False
         for c_idx, (_key, label, width) in enumerate(columns, start=1):
             cell = sheet.cell(row=1, column=c_idx, value=label)
+            cell.data_type = "s"
             cell.font = font_h
             cell.fill = fill_navy
             cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
@@ -994,6 +1165,11 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
                 else:
                     value = raw
                 cell = sheet.cell(row=r_idx, column=c_idx, value=value)
+                if isinstance(value, str):
+                    # openpyxl auto-treats a leading '=' as a formula; force every text value to
+                    # a literal inline string so external free text is never evaluated. Exact text
+                    # is retained (no apostrophe added in xlsx).
+                    cell.data_type = "s"
                 cell.font = font_body
                 cell.border = border
                 cell.alignment = Alignment(vertical="top", wrap_text=(key in wrap_cols))
@@ -1047,26 +1223,65 @@ def write_workbook(path: Path, summary: dict[str, Any], payout_rows: list[dict[s
     wb.properties.subject = "Synthetic reconciliation QA sample; not accounting advice"
     wb.properties.description = "CSV/JSON are canonical; workbook is a display snapshot."
     wb.save(path)
+    _normalize_xlsx_archive(Path(path))
+
+
+def _require_openpyxl() -> None:
+    try:
+        import openpyxl  # noqa: F401
+    except ImportError as exc:
+        raise RuntimeError("openpyxl 不可用；未写入任何新文件。请加 --no-xlsx 仅生成 CSV/JSON，或安装 openpyxl 后重试。") from exc
 
 
 def run_recon(input_dir: str | Path, output_dir: str | Path, tolerance: str | None = None, with_xlsx: bool = True) -> dict[str, Any]:
-    """Run reconciliation and write canonical outputs. Returns in-memory result for tests."""
+    """Run reconciliation and write outputs. Returns in-memory result for tests.
+
+    - Reconciles and validates everything in memory before touching the output directory.
+    - When xlsx is requested, preflights openpyxl before writing any file so a missing
+      optional dependency never leaves mixed new CSV/JSON with an old workbook.
+    - When xlsx is not requested, removes the tool-owned stale recon_qa_demo.xlsx if present.
+    - Writes the workbook to a temporary path and atomically replaces the final artifact.
+    """
     result = reconcile(Path(input_dir), tolerance_override=tolerance)
+    if with_xlsx:
+        _require_openpyxl()
     out = Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise OSError(f"无法创建/使用输出目录 {out}: {exc}") from exc
+    if not with_xlsx:
+        # Tool-owned stale artifact from an earlier xlsx run: remove it before writing new CSVs.
+        try:
+            (out / XLSX_NAME).unlink()
+        except FileNotFoundError:
+            pass
     summary = result["summary"]
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    write_csv_file(out / "summary.csv", ["section", "metric", "value", "note"], build_summary_rows(summary))
-    write_csv_file(out / "payout_reconciliation.csv", PAYOUT_COLUMNS, result["payout_rows"])
-    write_csv_file(out / "bank_matches.csv", BANK_COLUMNS, result["bank_rows"])
-    write_csv_file(out / "exceptions.csv", EXCEPTION_COLUMNS, result["exception_rows"])
-    write_csv_file(out / "order_components.csv", COMPONENT_COLUMNS, result["component_rows"])
+    write_csv_file(out / "summary.csv", ["section", "metric", "value", "note"], build_summary_rows(summary), NUMERIC_CSV_COLUMNS["summary.csv"])
+    write_csv_file(out / "payout_reconciliation.csv", PAYOUT_COLUMNS, result["payout_rows"], NUMERIC_CSV_COLUMNS["payout_reconciliation.csv"])
+    write_csv_file(out / "bank_matches.csv", BANK_COLUMNS, result["bank_rows"], NUMERIC_CSV_COLUMNS["bank_matches.csv"])
+    write_csv_file(out / "exceptions.csv", EXCEPTION_COLUMNS, result["exception_rows"], NUMERIC_CSV_COLUMNS["exceptions.csv"])
+    write_csv_file(out / "order_components.csv", COMPONENT_COLUMNS, result["component_rows"], NUMERIC_CSV_COLUMNS["order_components.csv"])
     if with_xlsx:
+        final_xlsx = out / XLSX_NAME
+        tmp_xlsx = out / (XLSX_NAME + ".tmp")
         try:
-            write_workbook(out / "recon_qa_demo.xlsx", summary, result["payout_rows"], result["bank_rows"],
+            write_workbook(tmp_xlsx, summary, result["payout_rows"], result["bank_rows"],
                            result["exception_rows"], result["component_rows"])
+            os.replace(tmp_xlsx, final_xlsx)
         except ImportError as exc:
+            try:
+                tmp_xlsx.unlink()
+            except OSError:
+                pass
             raise RuntimeError("openpyxl 不可用；请加 --no-xlsx 仅生成 CSV/JSON，或安装 openpyxl 后重试。") from exc
+        except BaseException:
+            try:
+                tmp_xlsx.unlink()
+            except OSError:
+                pass
+            raise
     return result
 
 
@@ -1074,13 +1289,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Tideweaver Studio 合成数据对账 QA（本地、确定性、Decimal）")
     parser.add_argument("input_dir", help="含 orders.csv / order_events.csv / payouts.csv / bank_deposits.csv / config.json 的目录")
     parser.add_argument("output_dir", help="输出目录（仅写入本目录）")
-    parser.add_argument("--tolerance", default=None, help="覆盖 config.json 的舍入容差（例如 0.01；不得为负）")
-    parser.add_argument("--no-xlsx", action="store_true", help="只写 CSV/JSON，不写 xlsx（不需要 openpyxl）")
+    parser.add_argument("--tolerance", default=None, help="覆盖 config.json 的舍入容差（例如 0.01；不得为负；固定十进制、最多 15 位整数与 4 位小数）")
+    parser.add_argument("--no-xlsx", action="store_true", help="只写 6 个 CSV/JSON，不写 xlsx（不需要 openpyxl），并移除本工具旧的工作簿")
     args = parser.parse_args(argv)
     try:
         result = run_recon(args.input_dir, args.output_dir, tolerance=args.tolerance, with_xlsx=not args.no_xlsx)
-    except (InputError, RuntimeError) as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
+    except (InputError, RuntimeError, OSError, ValueError, TypeError) as exc:
+        message = str(exc) or exc.__class__.__name__
+        print(f"ERROR: {message}", file=sys.stderr)
         return 2
     s = result["summary"]
     c = s["counts"]
@@ -1092,9 +1308,11 @@ def main(argv: list[str] | None = None) -> int:
           f"exceptions={c['exceptions_total']}")
     for ccy, vals in s["amounts_by_currency"].items():
         print(f"{ccy}: valid_events_net={vals['valid_events_net']} payouts_total={vals['payouts_total']} bank_deposits_total={vals['bank_deposits_total']}")
-    print("outputs: " + ", ".join(sorted(p.name for p in Path(args.output_dir).iterdir() if p.is_file())))
+    produced = list(CANONICAL_OUTPUT_FILES)
+    if not args.no_xlsx:
+        produced.append(XLSX_NAME)
+    print("outputs: " + ", ".join(sorted(produced)))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,24 +1,23 @@
-Actual local run log (stdout/stderr captured verbatim)
+Recon QA sample run log (final repaired engine)
+Working directory: D:/BOT/income/portfolio/recon_qa_demo
+Environment: PYTHONDONTWRITEBYTECODE=1, PYTHONIOENCODING=utf-8
 
-# clean control scenario
-$ python recon_qa.py
-sample_data/clean
-outputs/clean
-[exit code 0]
+=== clean ===
+$ python -B recon_qa.py sample_data/clean outputs/clean
+exit_code: 0
+--- stdout ---
 fully_reconciled=true payouts=4 exact=4 rounding=0 order_manual=0 bank_matched=4 bank_unmatched=0 bank_manual=0 bank_rows_matched=4 bank_rows_manual=0 exceptions=0
 USD: valid_events_net=677.21 payouts_total=677.21 bank_deposits_total=677.21
 outputs: bank_matches.csv, exceptions.csv, order_components.csv, payout_reconciliation.csv, recon_qa_demo.xlsx, summary.csv, summary.json
+--- stderr ---
 
-# demo anomaly scenario
-$ python recon_qa.py
-sample_data/demo
-outputs/demo
-[exit code 0]
+
+=== demo ===
+$ python -B recon_qa.py sample_data/demo outputs/demo
+exit_code: 0
+--- stdout ---
 fully_reconciled=false payouts=11 exact=6 rounding=1 order_manual=4 bank_matched=9 bank_unmatched=1 bank_manual=1 bank_rows_matched=9 bank_rows_manual=1 exceptions=9
 USD: valid_events_net=957.395 payouts_total=986.41 bank_deposits_total=1051.72
 outputs: bank_matches.csv, exceptions.csv, order_components.csv, payout_reconciliation.csv, recon_qa_demo.xlsx, summary.csv, summary.json
+--- stderr ---
 
-# environment
-$ python --version
-Python 3.13.14
-openpyxl 3.1.5
