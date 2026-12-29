@@ -1,0 +1,73 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Priya Nair (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "priya.nair@example.test",
+    "phone": "+1 202-555-0105",
+    "message": "We are ready to start. Please send a proposal and book a call this week.",
+    "budget_usd": 2400,
+    "timeline_days": 7,
+    "preferred_slot": "2027-01-10T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.730Z",
+    "branch": "needs_human",
+    "classification": {
+      "reason": "booking_slot_outside_tue_thu_10_or_14_utc",
+      "intent_score": 5,
+      "signals": [
+        "booking_request",
+        "commercial_intent",
+        "urgency",
+        "implementation_ready",
+        "buying_authority"
+      ],
+      "booking_ready": false,
+      "manual_review_required": true,
+      "missing_or_invalid_fields": [
+        "preferred_slot"
+      ],
+      "validation_errors": {}
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Priya Nair (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "priya.nair@example.test",
+      "phone_e164": "+12025550105",
+      "message": "We are ready to start. Please send a proposal and book a call this week.",
+      "budget_usd": 2400,
+      "timeline_days": 7,
+      "preferred_slot_utc": null,
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:priya.nair@example.test",
+      "fingerprint_fnv1a64": "a3eb021964731d16",
+      "task_created": false,
+      "duplicate": false,
+      "original_task_id": null,
+      "original_created_at": null
+    },
+    "plan": null,
+    "state_snapshot": {
+      "received": 5,
+      "tasks_created": 1,
+      "duplicates_blocked": 1,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
