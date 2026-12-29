@@ -1,0 +1,37 @@
+allowBuilds:
+  sqlite3: true
+minimumReleaseAgeExclude:
+  - '@n8n/agents@0.35.18'
+  - '@n8n/ai-node-sdk@0.40.18'
+  - '@n8n/ai-utilities@0.43.18'
+  - '@n8n/ai-workflow-builder@1.50.18'
+  - '@n8n/api-types@1.50.17'
+  - '@n8n/backend-common@1.50.18'
+  - '@n8n/backend-module-apps@0.6.20'
+  - '@n8n/backend-module-code-sandbox@0.3.20'
+  - '@n8n/backend-module-data-table@0.5.20'
+  - '@n8n/backend-module-execution-ledger@0.4.20'
+  - '@n8n/backend-module-execution-limits@0.5.20'
+  - '@n8n/backend-module-insights@0.8.20'
+  - '@n8n/backend-module-quick-connect@0.7.20'
+  - '@n8n/backend-module-workflow-builder@0.7.20'
+  - '@n8n/backend-network@1.24.18'
+  - '@n8n/backend-services@1.10.20'
+  - '@n8n/blob-storage@1.18.20'
+  - '@n8n/chat-hub@1.43.17'
+  - '@n8n/client-oauth2@1.32.18'
+  - '@n8n/db@1.50.20'
+  - '@n8n/decorators@1.50.17'
+  - '@n8n/inbound-auth@0.9.16'
+  - '@n8n/instance-ai@1.35.19'
+  - '@n8n/n8n-nodes-langchain@2.50.20'
+  - '@n8n/node-engine-compatibility@0.18.20'
+  - '@n8n/scheduler@1.19.17'
+  - '@n8n/task-runner@2.50.20'
+  - '@n8n/telemetry@1.18.17'
+  - '@n8n/workflow-engine-check@0.3.16'
+  - '@n8n/workflow-sdk@0.43.17'
+  - n8n-core@2.50.20
+  - n8n-nodes-base@2.50.19
+  - n8n-workflow@2.50.16
+  - n8n@2.50.21
