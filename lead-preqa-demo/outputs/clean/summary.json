@@ -1,0 +1,26 @@
+{
+  "ruleset_name": "tideweaver-lead-preaq-sample",
+  "ruleset_version": "1.0.0",
+  "input_file": "clean_leads.csv",
+  "input_sheet": null,
+  "input_sha256": "b557bb767301cfe3a5b008cdf7658e39f0897a47810e6c04f223c7575cef62df",
+  "ruleset_sha256": "1fbab10239824205d9c97e58d50eb39294bd12c062a264cad3492cc495789019",
+  "total_data_rows": 6,
+  "rows_with_findings": 0,
+  "clean_rows_no_findings": 6,
+  "finding_count": 0,
+  "finding_counts_by_code": {
+    "RECORD_ID_DUPLICATE": 0,
+    "FIELD_CONFLICT": 0,
+    "REQUIRED_FIELD_MISSING": 0,
+    "EMAIL_SYNTAX": 0,
+    "EMAIL_DUPLICATE": 0,
+    "PHONE_FORMAT_VARIANT": 0
+  },
+  "severity_counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "clean_definition": "clean_rows_no_findings counts rows with zero findings under this ruleset only; it does not mean verified, contactable, deliverable, approved, or compliant."
+}

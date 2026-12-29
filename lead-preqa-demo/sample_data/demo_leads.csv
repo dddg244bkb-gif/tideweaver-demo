@@ -1,0 +1,15 @@
+record_id,full_name,company,email,phone,client_note
+L-3001,Rowan Pike,Copper Kettle Foods,rowan.pike@copperkettle.test,+1 555 010 0101,Synthetic demo row
+L-3001,Rowan Pike,Copper Kettle Foods,"  rowan.pike@CopperKettle.test  ",+1 555 010 0101,Synthetic demo row
+L-3002,Iris Bellweather,,iris.bellweather@bellweather.test,+1 555 010 0102,Synthetic demo row
+L-3003,Lark Winslow,Moss & Marrow Furnishings,lark.winslow@@malformed.invalid,+1 555 010 0103,Synthetic demo row
+L-3004,Felicity Orr,Pale Blue Printing,felicity.orr@example.com,+1 555 010 0104,Synthetic demo clean control row
+L-3005,June Alder,Willow Bend Ceramics,"  June.Alder@Example.com  ",+1 555 010 0105,Synthetic demo row
+L-3006,Tamsin Reed,Alder & Reed Interiors,June.Alder@example.com,+1 555 010 0106,Synthetic demo row
+L-3007,Milo Thackeray,Juniper Field Sensors,"   ",+1 555 010 0107,Synthetic demo row
+L-3008,Hollis Fenwick,Juniper Field Sensors,hollis.fenwick@juniperfields.test,+1 555 010 0108,Synthetic demo row
+L-3008,Hollis Fenwick,Juniper Field Sensor Co.,hollis.fenwick@juniperfields.test,+1 555 010 0109,Synthetic demo row
+L-3009,Odette Pemberton,Quiet Harbor Textiles,odette.pemberton@quietharbor.test,+1 555 010 0110,Synthetic demo row
+L-3010,Gareth Mowbray,Copper Kettle Foods,gareth.mowbray@copperkettle.test,+1-555-010-0110,Synthetic demo row
+L-3011,Nell Fairweather,Blue Harbor Plastics,nell.fairweather@blueharbor.test,+1 555 010 0111,Synthetic demo clean control row
+L-3012,Silas Thornbury,Cedar Finch Logistics,silas.thornbury@cedarfinch.test,+1 555 010 0112,Synthetic demo clean control row

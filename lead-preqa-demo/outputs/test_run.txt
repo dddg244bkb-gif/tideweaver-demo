@@ -1,0 +1,64 @@
+Final automated test run (actual recorded output)
+
+Environment
+$ python --version
+Python 3.13.14
+$ python -c "import sys, openpyxl; print('python=' + sys.version.split()[0]); print('openpyxl=' + openpyxl.__version__)"
+python=3.13.14
+openpyxl=3.1.5
+
+Commands were run from the sample directory with PYTHONDONTWRITEBYTECODE=1 and PYTHONIOENCODING=utf-8.
+Captured output uses LF line endings; exit code 0 is a completed QA run, not client acceptance or revenue.
+
+Command:
+$ python -m unittest discover -s tests -v
+exit_code: 0
+signal: none
+stdout: (empty)
+stderr:
+test_cli_exceptions_and_summary_csv_neutralized_while_json_keeps_raw (test_lead_preqa.CsvNeutralizationTests.test_cli_exceptions_and_summary_csv_neutralized_while_json_keeps_raw) ... ok
+test_exceptions_csv_neutralizes_all_text_columns_including_message (test_lead_preqa.CsvNeutralizationTests.test_exceptions_csv_neutralizes_all_text_columns_including_message) ... ok
+test_neutralize_csv_text_helper_dangerous_and_safe_prefixes (test_lead_preqa.CsvNeutralizationTests.test_neutralize_csv_text_helper_dangerous_and_safe_prefixes) ... ok
+test_summary_csv_neutralizes_untrusted_text_and_keeps_numeric_cells (test_lead_preqa.CsvNeutralizationTests.test_summary_csv_neutralizes_untrusted_text_and_keeps_numeric_cells) ... ok
+test_custom_field_mapping_reordered_columns_and_finding_order (test_lead_preqa.EvaluationUnitTests.test_custom_field_mapping_reordered_columns_and_finding_order) ... ok
+test_duplicate_ids_vs_field_conflicts_are_differentiated (test_lead_preqa.EvaluationUnitTests.test_duplicate_ids_vs_field_conflicts_are_differentiated) ... ok
+test_email_conflict_uses_same_key_and_local_part_is_not_lowercased (test_lead_preqa.EvaluationUnitTests.test_email_conflict_uses_same_key_and_local_part_is_not_lowercased) ... ok
+test_email_duplicate_rule_is_within_each_configured_field (test_lead_preqa.EvaluationUnitTests.test_email_duplicate_rule_is_within_each_configured_field) ... ok
+test_email_duplicates_whitespace_and_domain_case_only (test_lead_preqa.EvaluationUnitTests.test_email_duplicates_whitespace_and_domain_case_only) ... ok
+test_email_key_preserves_local_part_case_and_skips_ambiguous_values (test_lead_preqa.EvaluationUnitTests.test_email_key_preserves_local_part_case_and_skips_ambiguous_values) ... ok
+test_email_syntax_screen_is_narrow_and_not_a_validity_verdict (test_lead_preqa.EvaluationUnitTests.test_email_syntax_screen_is_narrow_and_not_a_validity_verdict) ... ok
+test_normalization_is_comparison_only (test_lead_preqa.EvaluationUnitTests.test_normalization_is_comparison_only) ... ok
+test_phone_format_variant_is_low_severity_and_not_validity_check (test_lead_preqa.EvaluationUnitTests.test_phone_format_variant_is_low_severity_and_not_validity_check) ... ok
+test_phone_is_not_required_unless_configured_in_required_fields (test_lead_preqa.EvaluationUnitTests.test_phone_is_not_required_unless_configured_in_required_fields) ... ok
+test_required_missing_includes_whitespace_only_and_empty_email_is_not_doubled (test_lead_preqa.EvaluationUnitTests.test_required_missing_includes_whitespace_only_and_empty_email_is_not_doubled) ... ok
+test_row_numbers_with_blank_records_and_quoted_embedded_newline (test_lead_preqa.EvaluationUnitTests.test_row_numbers_with_blank_records_and_quoted_embedded_newline) ... ok
+test_tsv_with_bom_quotes_tabs_and_newlines (test_lead_preqa.EvaluationUnitTests.test_tsv_with_bom_quotes_tabs_and_newlines) ... ok
+test_blank_files_and_template_errors_fail_closed (test_lead_preqa.RulesAndInputErrorTests.test_blank_files_and_template_errors_fail_closed) ... ok
+test_empty_optional_lists_disable_checks_and_narrow_required_columns (test_lead_preqa.RulesAndInputErrorTests.test_empty_optional_lists_disable_checks_and_narrow_required_columns) ... ok
+test_missing_configured_columns_fail_closed_and_are_all_listed (test_lead_preqa.RulesAndInputErrorTests.test_missing_configured_columns_fail_closed_and_are_all_listed) ... ok
+test_rules_file_errors_and_cli_exit_code (test_lead_preqa.RulesAndInputErrorTests.test_rules_file_errors_and_cli_exit_code) ... ok
+test_rules_schema_rejections (test_lead_preqa.RulesAndInputErrorTests.test_rules_schema_rejections) ... ok
+test_severity_mapping_is_configurable (test_lead_preqa.RulesAndInputErrorTests.test_severity_mapping_is_configurable) ... ok
+test_sheet_option_rejected_for_csv (test_lead_preqa.RulesAndInputErrorTests.test_sheet_option_rejected_for_csv) ... ok
+test_clean_sample_cli_zero_findings (test_lead_preqa.SampleAndCliTests.test_clean_sample_cli_zero_findings) ... ok
+test_demo_sample_cli_exact_findings_and_counts (test_lead_preqa.SampleAndCliTests.test_demo_sample_cli_exact_findings_and_counts) ... ok
+test_deterministic_reruns_all_artifacts_match (test_lead_preqa.SampleAndCliTests.test_deterministic_reruns_all_artifacts_match) ... ok
+test_input_file_unchanged_for_temp_copy (test_lead_preqa.SampleAndCliTests.test_input_file_unchanged_for_temp_copy) ... ok
+test_output_collision_guard_refuses_to_overwrite_input (test_lead_preqa.SampleAndCliTests.test_output_collision_guard_refuses_to_overwrite_input) ... ok
+test_sample_data_files_unchanged_by_cli (test_lead_preqa.SampleAndCliTests.test_sample_data_files_unchanged_by_cli) ... ok
+test_summary_csv_and_json_cover_all_required_metrics (test_lead_preqa.SampleAndCliTests.test_summary_csv_and_json_cover_all_required_metrics) ... ok
+test_code_and_readme_have_no_absolute_machine_paths (test_lead_preqa.StaticAndDocsTests.test_code_and_readme_have_no_absolute_machine_paths) ... ok
+test_implementation_imports_no_network_or_process_modules (test_lead_preqa.StaticAndDocsTests.test_implementation_imports_no_network_or_process_modules) ... ok
+test_readme_has_required_sections_disclaimers_and_command_names (test_lead_preqa.StaticAndDocsTests.test_readme_has_required_sections_disclaimers_and_command_names) ... ok
+test_corrupt_xlsx_fails_cleanly (test_lead_preqa.XlsxTests.test_corrupt_xlsx_fails_cleanly) ... ok
+test_csv_neutralizes_formula_like_raw_while_workbook_stores_text (test_lead_preqa.XlsxTests.test_csv_neutralizes_formula_like_raw_while_workbook_stores_text) ... ok
+test_invalid_xml_control_characters_fail_cleanly_without_outputs (test_lead_preqa.XlsxTests.test_invalid_xml_control_characters_fail_cleanly_without_outputs) ... ok
+test_untrusted_headers_and_raw_data_are_literal_never_formula (test_lead_preqa.XlsxTests.test_untrusted_headers_and_raw_data_are_literal_never_formula) ... ok
+test_workbook_text_longer_than_excel_limit_fails_cleanly (test_lead_preqa.XlsxTests.test_workbook_text_longer_than_excel_limit_fails_cleanly) ... ok
+test_xlsx_active_sheet_default_and_sheet_errors (test_lead_preqa.XlsxTests.test_xlsx_active_sheet_default_and_sheet_errors) ... ok
+test_xlsx_input_sheet_selection_and_annotated_workbook (test_lead_preqa.XlsxTests.test_xlsx_input_sheet_selection_and_annotated_workbook) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 17.295s
+
+OK

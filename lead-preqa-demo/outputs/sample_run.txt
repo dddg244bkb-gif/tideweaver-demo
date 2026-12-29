@@ -1,0 +1,34 @@
+Synthetic sample runs (actual recorded output)
+
+Environment
+$ python --version
+Python 3.13.14
+$ python -c "import sys, openpyxl; print('python=' + sys.version.split()[0]); print('openpyxl=' + openpyxl.__version__)"
+python=3.13.14
+openpyxl=3.1.5
+
+Commands were run from the sample directory with PYTHONDONTWRITEBYTECODE=1 and PYTHONIOENCODING=utf-8.
+Captured output uses LF line endings; exit code 0 is a completed QA run, not client acceptance or revenue.
+
+[1/2] Clean synthetic sample
+$ python lead_preqa.py --input sample_data/clean_leads.csv --rules sample_data/rules.json --out-dir outputs/clean --workbook outputs/clean/findings.xlsx
+exit_code: 0
+signal: none
+stdout:
+Checked 6 data rows: 0 with findings; 6 with no findings under this ruleset.
+Findings: 0 (high=0, medium=0, low=0)
+Wrote outputs to outputs\clean
+stderr: (empty)
+
+[2/2] Demo synthetic sample
+$ python lead_preqa.py --input sample_data/demo_leads.csv --rules sample_data/rules.json --out-dir outputs/demo --workbook outputs/demo/findings.xlsx
+exit_code: 0
+signal: none
+stdout:
+Checked 14 data rows: 11 with findings; 3 with no findings under this ruleset.
+Findings: 11 (high=6, medium=4, low=1)
+Wrote outputs to outputs\demo
+stderr: (empty)
+
+Demo output: 11 findings in total (high=6, medium=4, low=1); 3 of 14 data rows have no findings under this ruleset.
+"No findings" is a ruleset result only: no lead is verified, approved, deliverable, or compliance-certified by this sample.

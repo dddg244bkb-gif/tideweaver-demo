@@ -1,0 +1,7 @@
+record_id,full_name,company,email,phone,client_note
+L-2001,Avery Linden,Northwind Components,avery.linden@northwind.test,+1 555 010 0101,Synthetic clean sample row
+L-2002,Marin Quill,Blue Harbor Plastics,marin.quill@blueharbor.test,+1 555 010 0102,Synthetic clean sample row
+L-2003,Tobin Marsh,Cedar Finch Logistics,tobin.marsh@cedarfinch.test,+1 555 010 0103,Synthetic clean sample row
+L-2004,Priya Wexford,Blue Harbor Plastics,priya.wexford@blueharbor.test,+1 555 010 0104,Synthetic clean sample row; shares an email domain on purpose
+L-2005,Emery Wren,Maple Ridge Packaging,emery.wren@mapleridge.test,+1 555 010 0105,Synthetic clean sample row
+L-2006,Sage Holloway,Quiet Harbor Textiles,sage.holloway@quietharbor.test,+1 555 010 0106,Synthetic clean sample row

@@ -1,0 +1,12 @@
+code,severity,record_id,row_numbers,field,raw_value,message
+RECORD_ID_DUPLICATE,high,L-3001,2;3,record_id,L-3001,"Record ID 'L-3001' appears on 2 rows; IDs are compared case-sensitively after NFKC and whitespace normalization, with no fuzzy matching."
+EMAIL_DUPLICATE,medium,L-3001,2;3,email,rowan.pike@copperkettle.test |   rowan.pike@CopperKettle.test  ,Same normalized email key 'rowan.pike@copperkettle.test' appears on 2 rows in 'email'. Local-part case was preserved; domain case and outer whitespace were ignored for the key.
+REQUIRED_FIELD_MISSING,high,L-3002,4,company,,Required field 'company' is empty after whitespace normalization.
+EMAIL_SYNTAX,medium,L-3003,5,email,lark.winslow@@malformed.invalid,"Non-empty value for 'email' is outside the narrow ASCII email syntax pattern; this is a review flag, not a deliverability or RFC-validity verdict."
+EMAIL_DUPLICATE,medium,L-3005 | L-3006,7;8,email,  June.Alder@Example.com   | June.Alder@example.com,Same normalized email key 'June.Alder@example.com' appears on 2 rows in 'email'. Local-part case was preserved; domain case and outer whitespace were ignored for the key.
+REQUIRED_FIELD_MISSING,high,L-3007,9,email,   ,Required field 'email' is empty after whitespace normalization.
+RECORD_ID_DUPLICATE,high,L-3008,10;11,record_id,L-3008,"Record ID 'L-3008' appears on 2 rows; IDs are compared case-sensitively after NFKC and whitespace normalization, with no fuzzy matching."
+FIELD_CONFLICT,high,L-3008,10;11,company,Juniper Field Sensors | Juniper Field Sensor Co.,Same record_id 'L-3008' has 2 distinct non-empty normalized values for 'company'; no value was chosen or corrected.
+EMAIL_DUPLICATE,medium,L-3008,10;11,email,hollis.fenwick@juniperfields.test,Same normalized email key 'hollis.fenwick@juniperfields.test' appears on 2 rows in 'email'. Local-part case was preserved; domain case and outer whitespace were ignored for the key.
+FIELD_CONFLICT,high,L-3008,10;11,phone,'+1 555 010 0108 | +1 555 010 0109,Same record_id 'L-3008' has 2 distinct non-empty normalized values for 'phone'; no value was chosen or corrected.
+PHONE_FORMAT_VARIANT,low,L-3009 | L-3010,12;13,phone,'+1 555 010 0110 | +1-555-010-0110,"Same digit sequence for 'phone' appears in 2 different surface formats across rows; formatting note only, not a phone-number validity check."

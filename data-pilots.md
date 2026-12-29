@@ -22,6 +22,8 @@ For small marketing or research teams that already hold a lawfully collected lis
 
 This does not scrape, enrich, contact prospects, score or certify leads as high quality. It does not verify consent or legal compliance; the client remains responsible for the list and its lawful basis.
 
+A working synthetic sample for this option is public: [pre-delivery QA sample and reproducible checks](lead-preqa-demo/README.md). It uses only fictional retained-domain rows and is not a client case study. It flags rule-based exceptions for human review; it does not verify deliverability or legal compliance, score intent, certify HQL status or approve a list.
+
 ## Option C — Spreadsheet or CSV cleanup and reconciliation script
 **Indicative first-pilot fee: USD 45–90.**
 
