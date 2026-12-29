@@ -1,0 +1,68 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Sales Pitch (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "sales.pitch@example.test",
+    "phone": "+1 202-555-0106",
+    "message": "We offer SEO services and backlinks for your website. Book a call to discuss pricing.",
+    "budget_usd": 1500,
+    "timeline_days": 7,
+    "preferred_slot": "2027-01-06T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.777Z",
+    "branch": "declined",
+    "classification": {
+      "reason": "unsolicited_vendor_or_spam_signals",
+      "intent_score": 2,
+      "signals": [
+        "booking_request",
+        "commercial_intent"
+      ],
+      "booking_ready": false,
+      "manual_review_required": false,
+      "missing_or_invalid_fields": [],
+      "validation_errors": {}
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Sales Pitch (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "sales.pitch@example.test",
+      "phone_e164": "+12025550106",
+      "message": "We offer SEO services and backlinks for your website. Book a call to discuss pricing.",
+      "budget_usd": 1500,
+      "timeline_days": 7,
+      "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:sales.pitch@example.test",
+      "fingerprint_fnv1a64": "4e6d440685b66cf3",
+      "task_created": false,
+      "duplicate": false,
+      "original_task_id": null,
+      "original_created_at": null
+    },
+    "plan": null,
+    "state_snapshot": {
+      "received": 7,
+      "tasks_created": 1,
+      "duplicates_blocked": 1,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
