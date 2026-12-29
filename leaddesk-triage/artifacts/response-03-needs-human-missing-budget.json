@@ -1,0 +1,74 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Devon Reed (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "devon.reed@example.test",
+    "phone": "+1 202-555-0103",
+    "message": "Please send pricing and book a call ASAP. We are ready to start.",
+    "timeline_days": 5,
+    "preferred_slot": "2027-01-06T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.668Z",
+    "branch": "needs_human",
+    "classification": {
+      "reason": "required_information_missing_or_invalid",
+      "intent_score": 5,
+      "signals": [
+        "booking_request",
+        "commercial_intent",
+        "urgency",
+        "implementation_ready",
+        "buying_authority"
+      ],
+      "booking_ready": false,
+      "manual_review_required": true,
+      "missing_or_invalid_fields": [
+        "budget_usd"
+      ],
+      "validation_errors": {
+        "budget_usd": "missing_or_invalid_nonnegative_amount"
+      }
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Devon Reed (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "devon.reed@example.test",
+      "phone_e164": "+12025550103",
+      "message": "Please send pricing and book a call ASAP. We are ready to start.",
+      "budget_usd": null,
+      "timeline_days": 5,
+      "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:devon.reed@example.test",
+      "fingerprint_fnv1a64": "e27bcf8b63b63d75",
+      "task_created": false,
+      "duplicate": false,
+      "original_task_id": null,
+      "original_created_at": null
+    },
+    "plan": null,
+    "state_snapshot": {
+      "received": 3,
+      "tasks_created": 1,
+      "duplicates_blocked": 1,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
