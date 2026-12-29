@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "executed_at_utc": "2026-12-29T16:54:22.479Z",
+    "n8n_version_output": "2.50.21",
+    "installed_n8n_package_version": "2.50.21",
+    "node_version": "v24.22.3",
+    "platform": "win32",
+    "local_webhook_url": "http://127.0.0.1:50197/webhook/leaddesk-triage",
+    "valid_slot_utc": "2027-01-06T10:00:00Z",
+    "invalid_slot_utc": "2027-01-10T10:00:00Z",
+    "test_data_origin": "hand-authored synthetic records; .test domains; NANP 202-555-0100..0199 fictional numbers"
+  },
+  "checks": [
+    {
+      "case": "01-qualified-first",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "qualified_simulated_plan",
+      "expected_reason": "high_intent_contactable_within_booking_rules",
+      "tasks_created": 1
+    },
+    {
+      "case": "02-duplicate-same-source",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "duplicate",
+      "expected_reason": "idempotency_key_already_has_simulated_plan",
+      "tasks_created": 1
+    },
+    {
+      "case": "03-needs-human-missing-budget",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "needs_human",
+      "expected_reason": "required_information_missing_or_invalid",
+      "tasks_created": 1
+    },
+    {
+      "case": "04-needs-human-enterprise",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "needs_human",
+      "expected_reason": "enterprise_budget_requires_manual_review",
+      "tasks_created": 1
+    },
+    {
+      "case": "05-needs-human-slot",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "needs_human",
+      "expected_reason": "booking_slot_outside_tue_thu_10_or_14_utc",
+      "tasks_created": 1
+    },
+    {
+      "case": "06-low-intent",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "low_intent",
+      "expected_reason": "fewer_than_3_deterministic_buying_signals",
+      "tasks_created": 1
+    },
+    {
+      "case": "07-declined-vendor-spam",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "declined",
+      "expected_reason": "unsolicited_vendor_or_spam_signals",
+      "tasks_created": 1
+    },
+    {
+      "case": "08-declined-no-consent",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "declined",
+      "expected_reason": "contact_consent_declined",
+      "tasks_created": 1
+    },
+    {
+      "case": "09-qualified-second-key",
+      "status": "PASS",
+      "http_status": 200,
+      "expected_branch": "qualified_simulated_plan",
+      "expected_reason": "high_intent_contactable_within_booking_rules",
+      "tasks_created": 2
+    }
+  ],
+  "responses": [
+    {
+      "case": "01-qualified-first",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Mira Chen (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "mira.chen@example.test",
+        "phone": "+1 (202) 555-0101",
+        "message": "We are ready to start. Please send a proposal and book a call this week.",
+        "budget_usd": 1200,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.584Z",
+        "branch": "qualified_simulated_plan",
+        "classification": {
+          "reason": "high_intent_contactable_within_booking_rules",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": true,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Mira Chen (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "mira.chen@example.test",
+          "phone_e164": "+12025550101",
+          "message": "We are ready to start. Please send a proposal and book a call this week.",
+          "budget_usd": 1200,
+          "timeline_days": 7,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:mira.chen@example.test",
+          "fingerprint_fnv1a64": "d6f9867fda5e391e",
+          "task_created": true,
+          "duplicate": false,
+          "original_task_id": "TASK-D6F9867FDA5E",
+          "original_created_at": "2026-12-29T16:54:22.584Z"
+        },
+        "plan": {
+          "plan_type": "simulated_follow_up_plan",
+          "status": "simulation_only_not_executed",
+          "task_id": "TASK-D6F9867FDA5E",
+          "idempotency_key": "lead:synthetic_form_v1:mira.chen@example.test",
+          "created_at": "2026-12-29T16:54:22.584Z",
+          "source": "synthetic_form_v1",
+          "lead": {
+            "contact_name": "Mira Chen (synthetic)",
+            "company": "Example Test Co (fictional)",
+            "email": "mira.chen@example.test",
+            "phone_e164": "+12025550101"
+          },
+          "intent_score": 5,
+          "appointment_hold": {
+            "slot_utc": "2027-01-06T10:00:00.000Z",
+            "status": "simulated_only",
+            "calendar_event_created": false
+          },
+          "follow_up": {
+            "external_messages_sent": 0,
+            "recommended_steps": [
+              {
+                "day": 0,
+                "action": "HUMAN_REVIEW_scope_and_draft_reply"
+              },
+              {
+                "day": 1,
+                "action": "SIMULATED_hold_discovery_call_and_draft_proposal"
+              },
+              {
+                "day": 4,
+                "action": "SIMULATED_follow_up_if_no_reply"
+              }
+            ]
+          },
+          "side_effects": {
+            "emails_sent": 0,
+            "calendar_events_created": 0,
+            "crm_records_created": 0,
+            "payments_charged": 0
+          }
+        },
+        "state_snapshot": {
+          "received": 1,
+          "tasks_created": 1,
+          "duplicates_blocked": 0,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "02-duplicate-same-source",
+      "synthetic_input": {
+        "source": " Synthetic_Form_V1 ",
+        "contact_name": "Mira Chen (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "MIRA.CHEN@EXAMPLE.TEST",
+        "phone": "+1 202 555 0101",
+        "message": "We are ready to start. Please send a proposal and book a call this week.",
+        "budget_usd": 1200,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-06T10:00:00+00:00",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.640Z",
+        "branch": "duplicate",
+        "classification": {
+          "reason": "idempotency_key_already_has_simulated_plan",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": false,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Mira Chen (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "mira.chen@example.test",
+          "phone_e164": "+12025550101",
+          "message": "We are ready to start. Please send a proposal and book a call this week.",
+          "budget_usd": 1200,
+          "timeline_days": 7,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:mira.chen@example.test",
+          "fingerprint_fnv1a64": "d6f9867fda5e391e",
+          "task_created": false,
+          "duplicate": true,
+          "original_task_id": "TASK-D6F9867FDA5E",
+          "original_created_at": "2026-12-29T16:54:22.584Z"
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 2,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "03-needs-human-missing-budget",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Devon Reed (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "devon.reed@example.test",
+        "phone": "+1 202-555-0103",
+        "message": "Please send pricing and book a call ASAP. We are ready to start.",
+        "timeline_days": 5,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.668Z",
+        "branch": "needs_human",
+        "classification": {
+          "reason": "required_information_missing_or_invalid",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": false,
+          "manual_review_required": true,
+          "missing_or_invalid_fields": [
+            "budget_usd"
+          ],
+          "validation_errors": {
+            "budget_usd": "missing_or_invalid_nonnegative_amount"
+          }
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Devon Reed (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "devon.reed@example.test",
+          "phone_e164": "+12025550103",
+          "message": "Please send pricing and book a call ASAP. We are ready to start.",
+          "budget_usd": null,
+          "timeline_days": 5,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:devon.reed@example.test",
+          "fingerprint_fnv1a64": "e27bcf8b63b63d75",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 3,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "04-needs-human-enterprise",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Alex Morgan (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "alex.morgan@example.test",
+        "phone": "+1 202-555-0104",
+        "message": "We need a custom migration proposal. Budget approved. Book a consultation ASAP. Please send pricing.",
+        "budget_usd": 15000,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.693Z",
+        "branch": "needs_human",
+        "classification": {
+          "reason": "enterprise_budget_requires_manual_review",
+          "intent_score": 4,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "buying_authority"
+          ],
+          "booking_ready": false,
+          "manual_review_required": true,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Alex Morgan (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "alex.morgan@example.test",
+          "phone_e164": "+12025550104",
+          "message": "We need a custom migration proposal. Budget approved. Book a consultation ASAP. Please send pricing.",
+          "budget_usd": 15000,
+          "timeline_days": 7,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:alex.morgan@example.test",
+          "fingerprint_fnv1a64": "0acba488422f49b9",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 4,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "05-needs-human-slot",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Priya Nair (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "priya.nair@example.test",
+        "phone": "+1 202-555-0105",
+        "message": "We are ready to start. Please send a proposal and book a call this week.",
+        "budget_usd": 2400,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-10T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.730Z",
+        "branch": "needs_human",
+        "classification": {
+          "reason": "booking_slot_outside_tue_thu_10_or_14_utc",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": false,
+          "manual_review_required": true,
+          "missing_or_invalid_fields": [
+            "preferred_slot"
+          ],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Priya Nair (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "priya.nair@example.test",
+          "phone_e164": "+12025550105",
+          "message": "We are ready to start. Please send a proposal and book a call this week.",
+          "budget_usd": 2400,
+          "timeline_days": 7,
+          "preferred_slot_utc": null,
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:priya.nair@example.test",
+          "fingerprint_fnv1a64": "a3eb021964731d16",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 5,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "06-low-intent",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Morgan Vale (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "morgan.vale@example.test",
+        "phone": "+1 202-555-0102",
+        "message": "Just browsing for now, maybe later.",
+        "budget_usd": 250,
+        "timeline_days": 60,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.755Z",
+        "branch": "low_intent",
+        "classification": {
+          "reason": "fewer_than_3_deterministic_buying_signals",
+          "intent_score": 0,
+          "signals": [],
+          "booking_ready": false,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Morgan Vale (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "morgan.vale@example.test",
+          "phone_e164": "+12025550102",
+          "message": "Just browsing for now, maybe later.",
+          "budget_usd": 250,
+          "timeline_days": 60,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:morgan.vale@example.test",
+          "fingerprint_fnv1a64": "fdc68ef40b31eb4f",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 6,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "07-declined-vendor-spam",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Sales Pitch (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "sales.pitch@example.test",
+        "phone": "+1 202-555-0106",
+        "message": "We offer SEO services and backlinks for your website. Book a call to discuss pricing.",
+        "budget_usd": 1500,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.777Z",
+        "branch": "declined",
+        "classification": {
+          "reason": "unsolicited_vendor_or_spam_signals",
+          "intent_score": 2,
+          "signals": [
+            "booking_request",
+            "commercial_intent"
+          ],
+          "booking_ready": false,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Sales Pitch (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "sales.pitch@example.test",
+          "phone_e164": "+12025550106",
+          "message": "We offer SEO services and backlinks for your website. Book a call to discuss pricing.",
+          "budget_usd": 1500,
+          "timeline_days": 7,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:sales.pitch@example.test",
+          "fingerprint_fnv1a64": "4e6d440685b66cf3",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 7,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "08-declined-no-consent",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Casey Stone (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "casey.stone@example.test",
+        "phone": "+1 202-555-0108",
+        "message": "We are ready to start. Please send a proposal and book a call this week.",
+        "budget_usd": 1200,
+        "timeline_days": 7,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": false
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.802Z",
+        "branch": "declined",
+        "classification": {
+          "reason": "contact_consent_declined",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": false,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Casey Stone (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "casey.stone@example.test",
+          "phone_e164": "+12025550108",
+          "message": "We are ready to start. Please send a proposal and book a call this week.",
+          "budget_usd": 1200,
+          "timeline_days": 7,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": false
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:casey.stone@example.test",
+          "fingerprint_fnv1a64": "c3526eb716d31e8b",
+          "task_created": false,
+          "duplicate": false,
+          "original_task_id": null,
+          "original_created_at": null
+        },
+        "plan": null,
+        "state_snapshot": {
+          "received": 8,
+          "tasks_created": 1,
+          "duplicates_blocked": 1,
+          "stored_plans": 1
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    },
+    {
+      "case": "09-qualified-second-key",
+      "synthetic_input": {
+        "source": "synthetic_form_v1",
+        "contact_name": "Jon Bell (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "jon.bell@example.test",
+        "phone": "+1 202-555-0107",
+        "message": "We are ready to start. Please send a proposal and book a call this week.",
+        "budget_usd": 750,
+        "timeline_days": 10,
+        "preferred_slot": "2027-01-06T10:00:00Z",
+        "consent_to_contact": true
+      },
+      "response": {
+        "demo": "leaddesk_triage_v1",
+        "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+        "processed_at": "2026-12-29T16:54:22.832Z",
+        "branch": "qualified_simulated_plan",
+        "classification": {
+          "reason": "high_intent_contactable_within_booking_rules",
+          "intent_score": 5,
+          "signals": [
+            "booking_request",
+            "commercial_intent",
+            "urgency",
+            "implementation_ready",
+            "buying_authority"
+          ],
+          "booking_ready": true,
+          "manual_review_required": false,
+          "missing_or_invalid_fields": [],
+          "validation_errors": {}
+        },
+        "normalized": {
+          "source": "synthetic_form_v1",
+          "contact_name": "Jon Bell (synthetic)",
+          "company": "Example Test Co (fictional)",
+          "email": "jon.bell@example.test",
+          "phone_e164": "+12025550107",
+          "message": "We are ready to start. Please send a proposal and book a call this week.",
+          "budget_usd": 750,
+          "timeline_days": 10,
+          "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+          "consent_to_contact": true
+        },
+        "idempotency": {
+          "key": "lead:synthetic_form_v1:jon.bell@example.test",
+          "fingerprint_fnv1a64": "6b01734f1fb21d2b",
+          "task_created": true,
+          "duplicate": false,
+          "original_task_id": "TASK-6B01734F1FB2",
+          "original_created_at": "2026-12-29T16:54:22.832Z"
+        },
+        "plan": {
+          "plan_type": "simulated_follow_up_plan",
+          "status": "simulation_only_not_executed",
+          "task_id": "TASK-6B01734F1FB2",
+          "idempotency_key": "lead:synthetic_form_v1:jon.bell@example.test",
+          "created_at": "2026-12-29T16:54:22.832Z",
+          "source": "synthetic_form_v1",
+          "lead": {
+            "contact_name": "Jon Bell (synthetic)",
+            "company": "Example Test Co (fictional)",
+            "email": "jon.bell@example.test",
+            "phone_e164": "+12025550107"
+          },
+          "intent_score": 5,
+          "appointment_hold": {
+            "slot_utc": "2027-01-06T10:00:00.000Z",
+            "status": "simulated_only",
+            "calendar_event_created": false
+          },
+          "follow_up": {
+            "external_messages_sent": 0,
+            "recommended_steps": [
+              {
+                "day": 0,
+                "action": "HUMAN_REVIEW_scope_and_draft_reply"
+              },
+              {
+                "day": 1,
+                "action": "SIMULATED_hold_discovery_call_and_draft_proposal"
+              },
+              {
+                "day": 4,
+                "action": "SIMULATED_follow_up_if_no_reply"
+              }
+            ]
+          },
+          "side_effects": {
+            "emails_sent": 0,
+            "calendar_events_created": 0,
+            "crm_records_created": 0,
+            "payments_charged": 0
+          }
+        },
+        "state_snapshot": {
+          "received": 9,
+          "tasks_created": 2,
+          "duplicates_blocked": 1,
+          "stored_plans": 2
+        },
+        "integration_status": {
+          "llm_used": false,
+          "email_connected": false,
+          "calendar_connected": false,
+          "sms_connected": false,
+          "crm_connected": false,
+          "payment_connected": false
+        }
+      }
+    }
+  ],
+  "outcome": "PASS",
+  "persisted_state_snapshot": {
+    "received": 9,
+    "tasks_created": 2,
+    "duplicates_blocked": 1,
+    "stored_plans": 2
+  },
+  "workflow_export_cli": {
+    "exit_code": 0,
+    "note": "Optional post-run n8n export; check file for runtime staticData."
+  },
+  "server_startup_excerpt": [
+    "n8n Task Broker ready on 127.0.0.1, port 5679",
+    " - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.",
+    " - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners",
+    " - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.",
+    " - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.",
+    " - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.",
+    "Cluster aligned on version 2.50.21",
+    "Recorded version change: (none) -> 2.50.21",
+    "Received request for unknown webhook: The requested webhook \"GET leaddesk-triage\" is not registered.",
+    "Version: 2.50.21",
+    "Editor is now accessible via:",
+    "Received request for unknown webhook: This webhook is not registered for GET requests. Did you mean to make a POST request?"
+  ]
+}
