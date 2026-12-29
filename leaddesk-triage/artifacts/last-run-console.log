@@ -1,0 +1,12 @@
+PASS: 9 synthetic cases through n8n 2.50.21
+01-qualified-first -> qualified_simulated_plan [high_intent_contactable_within_booking_rules] tasks_created=1
+02-duplicate-same-source -> duplicate [idempotency_key_already_has_simulated_plan] tasks_created=1
+03-needs-human-missing-budget -> needs_human [required_information_missing_or_invalid] tasks_created=1
+04-needs-human-enterprise -> needs_human [enterprise_budget_requires_manual_review] tasks_created=1
+05-needs-human-slot -> needs_human [booking_slot_outside_tue_thu_10_or_14_utc] tasks_created=1
+06-low-intent -> low_intent [fewer_than_3_deterministic_buying_signals] tasks_created=1
+07-declined-vendor-spam -> declined [unsolicited_vendor_or_spam_signals] tasks_created=1
+08-declined-no-consent -> declined [contact_consent_declined] tasks_created=1
+09-qualified-second-key -> qualified_simulated_plan [high_intent_contactable_within_booking_rules] tasks_created=2
+STATE {"received":9,"tasks_created":2,"duplicates_blocked":1,"stored_plans":2}
+FIRST_TASK TASK-D6F9867FDA5E SECOND_TASK TASK-6B01734F1FB2
