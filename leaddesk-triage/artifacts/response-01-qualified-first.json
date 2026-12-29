@@ -1,0 +1,113 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Mira Chen (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "mira.chen@example.test",
+    "phone": "+1 (202) 555-0101",
+    "message": "We are ready to start. Please send a proposal and book a call this week.",
+    "budget_usd": 1200,
+    "timeline_days": 7,
+    "preferred_slot": "2027-01-06T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.584Z",
+    "branch": "qualified_simulated_plan",
+    "classification": {
+      "reason": "high_intent_contactable_within_booking_rules",
+      "intent_score": 5,
+      "signals": [
+        "booking_request",
+        "commercial_intent",
+        "urgency",
+        "implementation_ready",
+        "buying_authority"
+      ],
+      "booking_ready": true,
+      "manual_review_required": false,
+      "missing_or_invalid_fields": [],
+      "validation_errors": {}
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Mira Chen (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "mira.chen@example.test",
+      "phone_e164": "+12025550101",
+      "message": "We are ready to start. Please send a proposal and book a call this week.",
+      "budget_usd": 1200,
+      "timeline_days": 7,
+      "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:mira.chen@example.test",
+      "fingerprint_fnv1a64": "d6f9867fda5e391e",
+      "task_created": true,
+      "duplicate": false,
+      "original_task_id": "TASK-D6F9867FDA5E",
+      "original_created_at": "2026-12-29T16:54:22.584Z"
+    },
+    "plan": {
+      "plan_type": "simulated_follow_up_plan",
+      "status": "simulation_only_not_executed",
+      "task_id": "TASK-D6F9867FDA5E",
+      "idempotency_key": "lead:synthetic_form_v1:mira.chen@example.test",
+      "created_at": "2026-12-29T16:54:22.584Z",
+      "source": "synthetic_form_v1",
+      "lead": {
+        "contact_name": "Mira Chen (synthetic)",
+        "company": "Example Test Co (fictional)",
+        "email": "mira.chen@example.test",
+        "phone_e164": "+12025550101"
+      },
+      "intent_score": 5,
+      "appointment_hold": {
+        "slot_utc": "2027-01-06T10:00:00.000Z",
+        "status": "simulated_only",
+        "calendar_event_created": false
+      },
+      "follow_up": {
+        "external_messages_sent": 0,
+        "recommended_steps": [
+          {
+            "day": 0,
+            "action": "HUMAN_REVIEW_scope_and_draft_reply"
+          },
+          {
+            "day": 1,
+            "action": "SIMULATED_hold_discovery_call_and_draft_proposal"
+          },
+          {
+            "day": 4,
+            "action": "SIMULATED_follow_up_if_no_reply"
+          }
+        ]
+      },
+      "side_effects": {
+        "emails_sent": 0,
+        "calendar_events_created": 0,
+        "crm_records_created": 0,
+        "payments_charged": 0
+      }
+    },
+    "state_snapshot": {
+      "received": 1,
+      "tasks_created": 1,
+      "duplicates_blocked": 0,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
