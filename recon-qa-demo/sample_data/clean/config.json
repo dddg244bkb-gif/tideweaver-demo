@@ -1,0 +1,4 @@
+{
+  "rounding_tolerance": "0.01",
+  "note": "Synthetic QA demo configuration. Tolerance applies only to a matching declared rounding_adjustment."
+}

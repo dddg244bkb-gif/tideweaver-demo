@@ -1,0 +1,5 @@
+﻿bank_txn_id,value_date,currency,bank_amount,bank_reference,referenced_payout_id,payout_date,payout_amount,difference,lag_days,status,detail
+TXN-C001,2026-01-06,USD,236.99,BATCH B-01 / PAYOUT:P-2001,P-2001,2026-01-06,236.99,0.00,0,MATCHED,银行摘要唯一命中 payout P-2001，币种与金额一致，同日到账（lag=0 天）。
+TXN-C002,2026-01-08,USD,57.56,PAYOUT P-2002,P-2002,2026-01-07,57.56,0.00,1,MATCHED,银行摘要唯一命中 payout P-2002，币种与金额一致，跨日 1 天到账（日期差只展示，不当匹配门槛）。
+TXN-C003,2026-01-09,USD,270.14,SETTLEMENT P-2003,P-2003,2026-01-08,270.14,0.00,1,MATCHED,银行摘要唯一命中 payout P-2003，币种与金额一致，跨日 1 天到账（日期差只展示，不当匹配门槛）。
+TXN-C004,2026-01-15,USD,112.52,PAYOUT P-2004,P-2004,2026-01-12,112.52,0.00,3,MATCHED,银行摘要唯一命中 payout P-2004，币种与金额一致，跨日 3 天到账（日期差只展示，不当匹配门槛）。

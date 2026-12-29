@@ -1,0 +1,19 @@
+Actual local test run log
+$ python -m unittest discover -s tests -v
+[exit code 0]
+test_08_workbook_sheets_values_and_no_formulas (test_recon.OutputContractTests.test_08_workbook_sheets_values_and_no_formulas) ... ok
+test_09_outputs_are_byte_deterministic (test_recon.OutputContractTests.test_09_outputs_are_byte_deterministic) ... ok
+test_10_cli_exit_codes_tolerance_and_optional_xlsx (test_recon.OutputContractTests.test_10_cli_exit_codes_tolerance_and_optional_xlsx) ... ok
+test_11_money_string_is_exact_decimal (test_recon.OutputContractTests.test_11_money_string_is_exact_decimal) ... ok
+test_01_clean_is_fully_reconciled (test_recon.SampleScenarioTests.test_01_clean_is_fully_reconciled) ... ok
+test_02_demo_expected_exceptions_and_no_guessing (test_recon.SampleScenarioTests.test_02_demo_expected_exceptions_and_no_guessing) ... ok
+test_03_rounding_only_with_matching_declaration_and_tolerance (test_recon.SampleScenarioTests.test_03_rounding_only_with_matching_declaration_and_tolerance) ... ok
+test_04_missing_and_ambiguous_bank_references_are_not_guessed (test_recon.SampleScenarioTests.test_04_missing_and_ambiguous_bank_references_are_not_guessed) ... ok
+test_05_multiple_bank_references_and_duplicate_bank_rows (test_recon.SampleScenarioTests.test_05_multiple_bank_references_and_duplicate_bank_rows) ... ok
+test_06_duplicate_payout_and_invalid_event_block_only_affected_layer (test_recon.SampleScenarioTests.test_06_duplicate_payout_and_invalid_event_block_only_affected_layer) ... ok
+test_07_bank_predate_currency_and_amount_checks (test_recon.SampleScenarioTests.test_07_bank_predate_currency_and_amount_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.436s
+
+OK

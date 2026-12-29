@@ -1,0 +1,30 @@
+﻿section,metric,value,note
+verdict,fully_reconciled,true,true 仅当至少 1 个 payout、零人工例外、全部订单层 MATCHED_EXACT 且银行层 MATCHED
+rules,rounding_tolerance,0.01,仅用于有声明且一致的舍入调整；不明小额差异不吸收
+counts,orders_raw_rows,8,orders.csv 原始数据行数
+counts,orders_valid_unique,8,有效且唯一的订单主档数
+counts,order_events_raw_rows,20,order_events.csv 原始数据行数
+counts,order_events_valid,20,通过校验并进入计算的事件数
+counts,payouts_raw_rows,4,payouts.csv 原始数据行数
+counts,payout_ids_total,4,去重后的非空 payout_id 数（含被隔离主档）
+counts,payouts_exact,4,订单层状态 MATCHED_EXACT
+counts,payouts_with_declared_rounding,0,订单层状态 MATCHED_WITH_ROUNDING（差额可见）
+counts,payouts_order_manual_review,0,订单层状态 MANUAL_REVIEW
+counts,payouts_bank_matched,4,银行层状态 MATCHED
+counts,payouts_bank_unmatched,0,银行层状态 UNMATCHED
+counts,payouts_bank_manual_review,0,银行层状态 MANUAL_REVIEW
+counts,bank_deposits_raw_rows,4,bank_deposits.csv 原始数据行数
+counts,bank_ids_total,4,去重后的非空 bank_txn_id 数（含被隔离主档）
+counts,bank_matched,4,银行入账状态 MATCHED
+counts,bank_unmatched,0,银行入账状态 UNMATCHED（不猜归属）
+counts,bank_manual_review,0,银行入账状态 MANUAL_REVIEW
+counts,rounding_applied_count,0,已应用声明舍入的 payout 数
+counts,exceptions_total,0,exceptions.csv 数据行数（全部为人工复核事项）
+amounts,USD.valid_events_net,677.21,有效主档/事件的 Decimal 原币合计；存在例外时不代表已核平
+amounts,USD.payouts_total,677.21,有效主档/事件的 Decimal 原币合计；存在例外时不代表已核平
+amounts,USD.bank_deposits_total,677.21,有效主档/事件的 Decimal 原币合计；存在例外时不代表已核平
+input_sha256,orders.csv,fe422de56766c68a4ef5883523e7ace593a9d8112f52a49ef8376af3c626f51d,输入快照 SHA-256
+input_sha256,order_events.csv,4bc7d6e6c5c855fb90347d2e96ebfaf1cdd79a9d57314450948d174bc3720954,输入快照 SHA-256
+input_sha256,payouts.csv,8b7a6f1101a02063e21abaa8c08c0d52660861d548e358973649937aab889c34,输入快照 SHA-256
+input_sha256,bank_deposits.csv,677220906f40f1d167ac23f899afd1d5afe4d9d0c6181230080cd3491d7c4e77,输入快照 SHA-256
+input_sha256,config.json,d862195d5e9444774855c1188060fb95e5649969abcc9e31ee43affeeaebfa0c,输入快照 SHA-256

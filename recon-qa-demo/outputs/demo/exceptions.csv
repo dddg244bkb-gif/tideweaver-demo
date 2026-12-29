@@ -1,0 +1,10 @@
+﻿exception_id,layer,code,severity,record_id,related_id,row_refs,currency,expected_amount,actual_amount,difference,description,review_action
+EX-0001,orders,DUPLICATE_EVENT_ID,manual_review,EV-3701,,"32,33",,,,,event_id=EV-3701 出现 2 行；所有副本都被隔离（不去重后照算），所关联 payout 的订单层不自动出数。,核对原始订单事件，仅保留一笔经确认的记录后重跑。
+EX-0002,orders,EVENT_UNKNOWN_PAYOUT,manual_review,EV-3901,O-3007|P-9999,35,USD,,,,payout_id=P-9999 不存在、重复或主档无效,核对事件引用的订单主档、payout 主档及币种；不要手工归并到其他 payout。
+EX-0003,payout,UNEXPLAINED_SMALL_DIFFERENCE,manual_review,P-3002,B-D1,,USD,38.80,38.81,0.01,有效组成事件 2 条: sale=40.00; fee=-1.20；差额 0.01 在容差 0.01 内，但 payout 未声明舍入调整，按不明小额差异转人工复核，不自动吸收。,核对是否有未列示的舍入、调整或漏记；只有取得明确舍入证据后才可确认。
+EX-0004,payout,AMOUNT_MISMATCH,manual_review,P-3003,B-D2,,USD,62.00,60.00,-2.00,有效组成事件 2 条: sale=64.00; fee=-2.00；payout 金额与订单净额相差 -2.00（payout - order_net），超过容差 0.01，转人工复核。,逐笔核对订单净额、费用、拒付、退款或入账调整，找到差异原因后再人工处理。
+EX-0005,payout,PAYOUT_MISSING_ORDER_EVIDENCE,manual_review,P-3006,B-D3,,USD,,10.00,,payout 在 order_events 中没有任何有效组成事件；缺失证据不能当成净额 0 核平。,补齐该 payout 的订单/费用/退款等原始组成事件，或确认是否存在未入账的调整项。
+EX-0006,bank,PAYOUT_BANK_UNMATCHED,manual_review,P-3005,B-D3,,USD,50.30,,,没有任何唯一引用该 payout_id 的有效银行入账；仅列未匹配，不按金额/日期猜测归属。,向银行/收单方确认是否尚未到账或引用有误；补充真实银行证据后重跑。
+EX-0007,bank,BANK_AMOUNT_MISMATCH,manual_review,TXN-D004,P-3004,9,USD,96.90,96.00,-0.90,银行到账 96.00 与 payout 金额 96.90 相差 -0.90（银行 - payout）；不核平。,核对银行手续费、部分到账、退回或金额录入差异并人工处理，不以容差抹平。
+EX-0008,bank,BANK_MISSING_REFERENCE,manual_review,TXN-D007,,12,USD,,38.81,,银行摘要切分后没有任何 token 精确命中 payout_id；不按金额与日期猜测归属。,向银行/收单方核对回单与结算批次，补充明确付款引用后人工确认，不做自动归并。
+EX-0009,bank,BANK_MISSING_REFERENCE,manual_review,TXN-D008,,13,USD,,77.70,,银行摘要切分后没有任何 token 精确命中 payout_id；不按金额与日期猜测归属。,向银行/收单方核对回单与结算批次，补充明确付款引用后人工确认，不做自动归并。

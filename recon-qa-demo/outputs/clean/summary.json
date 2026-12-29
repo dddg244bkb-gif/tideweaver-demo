@@ -1,0 +1,52 @@
+{
+  "amounts_by_currency": {
+    "USD": {
+      "bank_deposits_total": "677.21",
+      "payouts_total": "677.21",
+      "valid_events_net": "677.21"
+    }
+  },
+  "counts": {
+    "bank_deposits_raw_rows": 4,
+    "bank_ids_total": 4,
+    "bank_manual_review": 0,
+    "bank_matched": 4,
+    "bank_unmatched": 0,
+    "exceptions_total": 0,
+    "order_events_raw_rows": 20,
+    "order_events_valid": 20,
+    "orders_raw_rows": 8,
+    "orders_valid_unique": 8,
+    "payout_ids_total": 4,
+    "payouts_bank_manual_review": 0,
+    "payouts_bank_matched": 4,
+    "payouts_bank_unmatched": 0,
+    "payouts_exact": 4,
+    "payouts_order_manual_review": 0,
+    "payouts_raw_rows": 4,
+    "payouts_with_declared_rounding": 0,
+    "rounding_applied_count": 0
+  },
+  "data_origin": "synthetic-fictional-demo-only",
+  "fully_reconciled": true,
+  "input_sha256": {
+    "bank_deposits.csv": "677220906f40f1d167ac23f899afd1d5afe4d9d0c6181230080cd3491d7c4e77",
+    "config.json": "d862195d5e9444774855c1188060fb95e5649969abcc9e31ee43affeeaebfa0c",
+    "order_events.csv": "4bc7d6e6c5c855fb90347d2e96ebfaf1cdd79a9d57314450948d174bc3720954",
+    "orders.csv": "fe422de56766c68a4ef5883523e7ace593a9d8112f52a49ef8376af3c626f51d",
+    "payouts.csv": "8b7a6f1101a02063e21abaa8c08c0d52660861d548e358973649937aab889c34"
+  },
+  "rules": {
+    "bank_rule": "only a unique valid bank row whose bank_reference tokens contain exactly one valid payout_id is linked; date never enables matching, lag_days is shown only; amount/currency must match and value_date must not precede payout_date",
+    "difference_sign": {
+      "bank_difference": "bank_amount - payout_amount",
+      "order_difference": "payout_amount - order_net"
+    },
+    "duplicate_rule": "all copies sharing a duplicated identifier are quarantined; never dedupe-and-sum; related payout is blocked for that layer",
+    "fully_reconciled_definition": "at least one payout, zero exceptions, every payout order_status == MATCHED_EXACT and bank_status == MATCHED",
+    "order_net": "sum of valid order_events amounts linked by payout_id; sale/reserve_release positive, fee/refund/chargeback/reserve_hold negative",
+    "rounding_rule": "MATCHED_WITH_ROUNDING only when payout has a non-zero declared rounding_adjustment, payout_amount - order_net == rounding_adjustment, and abs(rounding_adjustment) <= rounding_tolerance; otherwise any difference is manual review",
+    "rounding_tolerance": "0.01"
+  },
+  "schema_version": "1.0"
+}
