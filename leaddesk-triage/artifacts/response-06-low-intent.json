@@ -1,0 +1,65 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Morgan Vale (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "morgan.vale@example.test",
+    "phone": "+1 202-555-0102",
+    "message": "Just browsing for now, maybe later.",
+    "budget_usd": 250,
+    "timeline_days": 60,
+    "preferred_slot": "2027-01-06T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.755Z",
+    "branch": "low_intent",
+    "classification": {
+      "reason": "fewer_than_3_deterministic_buying_signals",
+      "intent_score": 0,
+      "signals": [],
+      "booking_ready": false,
+      "manual_review_required": false,
+      "missing_or_invalid_fields": [],
+      "validation_errors": {}
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Morgan Vale (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "morgan.vale@example.test",
+      "phone_e164": "+12025550102",
+      "message": "Just browsing for now, maybe later.",
+      "budget_usd": 250,
+      "timeline_days": 60,
+      "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:morgan.vale@example.test",
+      "fingerprint_fnv1a64": "fdc68ef40b31eb4f",
+      "task_created": false,
+      "duplicate": false,
+      "original_task_id": null,
+      "original_created_at": null
+    },
+    "plan": null,
+    "state_snapshot": {
+      "received": 6,
+      "tasks_created": 1,
+      "duplicates_blocked": 1,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
