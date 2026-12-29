@@ -1,0 +1,107 @@
+{
+  "runner": "Node vm local mock of n8n Code-node APIs; NOT executed by n8n",
+  "executed_at_utc": "2026-12-29T16:40:52.878Z",
+  "passed": 9,
+  "failed": 0,
+  "static_state": {
+    "received": 9,
+    "tasks_created": 2,
+    "duplicates_blocked": 1
+  },
+  "results": [
+    {
+      "id": "qualified-first",
+      "ok": true,
+      "branch": "qualified_simulated_plan",
+      "reason": "high_intent_contactable_within_booking_rules",
+      "task_created": true,
+      "task_id": "TASK-D6F9867FDA5E",
+      "incoming_phone_normalized": "+12025550101",
+      "missing_fields": []
+    },
+    {
+      "id": "duplicate-normalized-same-source",
+      "ok": true,
+      "branch": "duplicate",
+      "reason": "idempotency_key_already_has_simulated_plan",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550101",
+      "missing_fields": []
+    },
+    {
+      "id": "missing-budget",
+      "ok": true,
+      "branch": "needs_human",
+      "reason": "required_information_missing_or_invalid",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550103",
+      "missing_fields": [
+        "budget_usd"
+      ]
+    },
+    {
+      "id": "enterprise-manual-review",
+      "ok": true,
+      "branch": "needs_human",
+      "reason": "enterprise_budget_requires_manual_review",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550104",
+      "missing_fields": []
+    },
+    {
+      "id": "invalid-slot",
+      "ok": true,
+      "branch": "needs_human",
+      "reason": "booking_slot_outside_tue_thu_10_or_14_utc",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550105",
+      "missing_fields": [
+        "preferred_slot"
+      ]
+    },
+    {
+      "id": "low-intent",
+      "ok": true,
+      "branch": "low_intent",
+      "reason": "fewer_than_3_deterministic_buying_signals",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550102",
+      "missing_fields": []
+    },
+    {
+      "id": "declined-spam",
+      "ok": true,
+      "branch": "declined",
+      "reason": "unsolicited_vendor_or_spam_signals",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550106",
+      "missing_fields": []
+    },
+    {
+      "id": "declined-no-consent",
+      "ok": true,
+      "branch": "declined",
+      "reason": "contact_consent_declined",
+      "task_created": false,
+      "task_id": null,
+      "incoming_phone_normalized": "+12025550108",
+      "missing_fields": []
+    },
+    {
+      "id": "qualified-second-key",
+      "ok": true,
+      "branch": "qualified_simulated_plan",
+      "reason": "high_intent_contactable_within_booking_rules",
+      "task_created": true,
+      "task_id": "TASK-6B01734F1FB2",
+      "incoming_phone_normalized": "+12025550107",
+      "missing_fields": []
+    }
+  ]
+}
