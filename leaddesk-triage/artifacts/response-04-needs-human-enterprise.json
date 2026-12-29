@@ -1,0 +1,70 @@
+{
+  "synthetic_input": {
+    "source": "synthetic_form_v1",
+    "contact_name": "Alex Morgan (synthetic)",
+    "company": "Example Test Co (fictional)",
+    "email": "alex.morgan@example.test",
+    "phone": "+1 202-555-0104",
+    "message": "We need a custom migration proposal. Budget approved. Book a consultation ASAP. Please send pricing.",
+    "budget_usd": 15000,
+    "timeline_days": 7,
+    "preferred_slot": "2027-01-06T10:00:00Z",
+    "consent_to_contact": true
+  },
+  "http_status": 200,
+  "response": {
+    "demo": "leaddesk_triage_v1",
+    "synthetic_notice": "Synthetic demo output only. No real appointment, email, SMS, calendar, CRM or payment action was executed.",
+    "processed_at": "2026-12-29T16:54:22.693Z",
+    "branch": "needs_human",
+    "classification": {
+      "reason": "enterprise_budget_requires_manual_review",
+      "intent_score": 4,
+      "signals": [
+        "booking_request",
+        "commercial_intent",
+        "urgency",
+        "buying_authority"
+      ],
+      "booking_ready": false,
+      "manual_review_required": true,
+      "missing_or_invalid_fields": [],
+      "validation_errors": {}
+    },
+    "normalized": {
+      "source": "synthetic_form_v1",
+      "contact_name": "Alex Morgan (synthetic)",
+      "company": "Example Test Co (fictional)",
+      "email": "alex.morgan@example.test",
+      "phone_e164": "+12025550104",
+      "message": "We need a custom migration proposal. Budget approved. Book a consultation ASAP. Please send pricing.",
+      "budget_usd": 15000,
+      "timeline_days": 7,
+      "preferred_slot_utc": "2027-01-06T10:00:00.000Z",
+      "consent_to_contact": true
+    },
+    "idempotency": {
+      "key": "lead:synthetic_form_v1:alex.morgan@example.test",
+      "fingerprint_fnv1a64": "0acba488422f49b9",
+      "task_created": false,
+      "duplicate": false,
+      "original_task_id": null,
+      "original_created_at": null
+    },
+    "plan": null,
+    "state_snapshot": {
+      "received": 4,
+      "tasks_created": 1,
+      "duplicates_blocked": 1,
+      "stored_plans": 1
+    },
+    "integration_status": {
+      "llm_used": false,
+      "email_connected": false,
+      "calendar_connected": false,
+      "sms_connected": false,
+      "crm_connected": false,
+      "payment_connected": false
+    }
+  }
+}
