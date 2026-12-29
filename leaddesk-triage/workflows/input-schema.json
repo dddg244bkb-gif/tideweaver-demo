@@ -1,0 +1,49 @@
+{
+  "schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Synthetic inbound lead payload for LeadDesk demo. All examples are fictional.",
+  "type": "object",
+  "required": [
+    "source",
+    "contact_name",
+    "email",
+    "phone",
+    "message",
+    "budget_usd",
+    "timeline_days",
+    "consent_to_contact"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "default": "synthetic_form_v1"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "budget_usd": {
+      "type": "number"
+    },
+    "timeline_days": {
+      "type": "integer"
+    },
+    "preferred_slot": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "consent_to_contact": {
+      "type": "boolean"
+    }
+  }
+}
