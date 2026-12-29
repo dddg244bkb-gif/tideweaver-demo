@@ -38,6 +38,8 @@ Not included: live accounting or bank integrations, manual data entry, PDF/image
 
 Proposed milestone split: **50% before kickoff and 50% after written acceptance at handoff**. The exact fee, deliverables, payment method and timing are documented before work starts. No payment should be sent until those terms and a legitimate payment method are confirmed in writing.
 
+**Current payment status:** as of 30 December 2026, no payment collection or invoicing rail has been verified as ready for this practice. I can discuss scope and prepare a written proposal, but I cannot yet request a deposit, send payment instructions or promise a payout date. Any pilot depends on first confirming a lawful, working payment path with you.
+
 No passwords, one-time codes, API keys or account access are needed; work is from exported files only. No real personal or financial data is accepted before the privacy, confidentiality and legal basis are agreed in writing. If that is not practical, we can stop at a synthetic pilot.
 
 ## Start with a message, not your data
